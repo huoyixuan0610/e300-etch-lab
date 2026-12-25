@@ -21,7 +21,12 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),path=
   await p.locator('header a[href="report.html"]').click();
   assert.equal(await p.locator('.sheet').count(),3);
   assert.equal(await p.locator('table').last().locator('tbody tr').count(),6);
-  assert(await p.locator('figure img').evaluate(el=>el.complete&&el.naturalWidth>0));
+  const diagram=await p.locator('figure img').evaluate(async el=>{
+    await el.decode();
+    return [el.naturalWidth,el.naturalHeight];
+  });
+  assert.deepEqual(diagram,[1000,320]);
+  console.log('Report and flow diagram PASS',diagram);
   for (const width of [1280,390]){
    await p.setViewportSize({width,height:850});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
