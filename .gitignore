@@ -1,0 +1,29 @@
+# Local development only
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+.env
+.env.*
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+*.zip
+*.bak
+test-results/
+playwright-report/
+tests/*.png
+tests/*.csv
+# Personal exports are not part of the sample dataset
+*.csv
+!evidence/*.csv
+*.txt
+!vendor/THREE-LICENSE.txt
+exports/
+screenshots/
+
+tests/*.jpg
+*.local

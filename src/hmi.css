@@ -1,0 +1,82 @@
+/* Operator terminal, flat metal keys, annunciator rail and recorder. */
+body,body.engineer{background:#a1aab3;color:#142339;--line:#8694a1;--fontmono:Consolas,"Microsoft YaHei",monospace}
+body header,body.engineer header{background:#273849;border-bottom:2px solid #0a1725;padding-inline:10px}
+.identity svg{display:none}
+.identity{border-left:6px solid #ffb231;padding-left:10px}
+.identity strong{font:bold 20px Arial;letter-spacing:-.4px}
+.identity small{color:#d3e0ef;letter-spacing:0}
+body .modes{background:none;padding:0;gap:2px}
+body button,body select,body section,body aside,body .grid button,body #pages button,body #stage button,body .switches button,body #guide,body #meters div,body #zoom,body .modes{border-radius:1px}
+body header button,body header select,body .brand .modes button,body .brand :is(#proLaunch,#labOpen,#origins),body #pause:disabled,body .viewbar button,body #schematic,body #follow,body .tabs button,body footer button{
+ background:linear-gradient(#f9fbfc,#c3ced7);border:1px solid #667586;box-shadow:inset 1px 1px white,inset -1px -1px #a6b1bd;color:#112538;font-weight:600}
+body header select,body header select option{color:#102238;background:#e6ebf0}
+body .brand .modes button[aria-pressed=true],body .viewbar button[aria-pressed=true],body #schematic[aria-pressed=true],body .tabs button.chosen,body #follow[aria-pressed=true]{background:#174a85;color:white;box-shadow:inset 0 -3px #83bffc;border-color:#092d54}
+body header .tools #tm{background:#0c1824;color:#afffbf;font:700 17px Consolas;padding:6px 9px;border:1px inset #8294a2}
+#runline{display:flex;align-items:stretch;height:35px;background:#101c28;border-bottom:1px solid #536475;font:13px/34px Consolas,"Microsoft YaHei",sans-serif;color:#bac8d3}
+#runline>*{padding:0 10px;border-right:1px solid #4b5c6a;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#runline span{flex:1}#runline span:nth-child(3),#runline span:nth-child(5){flex:1.55}
+#runline strong{background:#f9b635;color:#141f2a;font-weight:700}
+#runline b{font-size:15px;color:white;margin-left:6px}
+#runline .lit,#runline .lit b{color:#ffe25b}
+#halarm{border:0;color:#eaf3ff;background:#354b60;font-weight:bold;min-width:144px;box-shadow:none}
+#halarm:before{content:"";display:inline-block;width:10px;height:10px;background:#acb9c4;margin-right:10px}
+#halarm.fault{background:#a11516;color:white}#halarm.fault:before{background:#ffdc33}
+body #status:not(.warn){background:#253955}
+body #status.run{background:#135539}body #state:before{box-shadow:none!important;border-radius:0}
+body #scene,body #trace,body aside{border:1px solid #53677a;box-shadow:inset 0 0 0 1px white;background:#d6dfe6}
+body .viewbar,body .vishead,body #sections,body .switches,body #trace>.line{background:#b2bfcb;gap:2px;padding:3px}
+body .tabs button,body .viewbar button,body #schematic,body #follow{padding:6px 10px}
+body #sections button{flex:1;padding:8px 5px}
+body #pages{background:#e4eaf0;color:#182738}
+body #guide{background:#f8f9ef;border-left:5px solid #295797}
+body #guide #step{color:#123b73}
+body .switches button:not(#stop){background:linear-gradient(#fefefe,#d0d8df);border:1px solid #637588;box-shadow:inset 1px 1px white,inset -2px -2px #a4b1bd;color:#152e48}
+body .switches #stop{border:2px solid #aa2316;background:#ffe9b1;color:#841d13}
+body #meters{gap:2px;padding:3px;background:#536473}
+body #meters div{background:#0f1d2b;border:1px inset #6a7886;padding:4px 8px}
+body #meters small{color:#b6cde1;font:12px Consolas,"Microsoft YaHei"}
+body #meters b{color:#86ffad;font:700 18px/1.25 Consolas;text-align:right}
+body #pathline{background:#273a50}
+body #rails .now{background:#174d8e;border-color:#80c2ff;color:white}
+body #legend,body #plot,body #trace{background:#111d2c;color:#d2dfeb}
+body #legend{font:14px Consolas,"Microsoft YaHei";padding:3px 10px}
+body #trace .link{color:#10365c}
+body footer{background:#26394a;color:white}
+body button:focus-visible{outline:3px solid #f29200;outline-offset:-3px}
+body .tabs button:hover:enabled,body .viewbar button:hover:enabled,body header button:hover:enabled,body #halarm:hover{background:#316db0;color:white}
+@media(min-width:1021px){
+ body main{margin:5px 6px;gap:5px;height:max(615px,calc(100dvh - 136px))}
+ body.fleet main{height:max(620px,calc(100dvh - 181px))}
+ body #left{gap:5px;grid-template-rows:minmax(370px,1fr) clamp(160px,21vh,275px)}
+ body.expanded #left{grid-template-rows:minmax(400px,1fr)}
+}
+@media(max-width:1280px){
+ #runline>*{padding-inline:5px}#runline b{font-size:13px;margin-left:2px}
+ body .tabs button,body .viewbar button,body #schematic,body #follow{padding:6px}
+ body header .tools #tm{padding:3px;font-size:14px}
+}
+@media(max-width:1020px){
+ #runline{display:grid;grid-template-columns:repeat(4,1fr);height:auto;font-size:11px;line-height:26px}
+ #runline b{font-size:11px}#halarm{min-width:0;font-size:11px}
+ body .identity strong{font-size:15px}body #meters b{font-size:15px}
+}
+@media(max-width:660px){
+ #runline{grid-template-columns:repeat(2,1fr)}
+ body .tabs button,body .viewbar button,body #schematic,body #follow{padding:5px;font-size:12px}
+ body #sections button{padding:6px 3px}body #meters div{padding:4px}
+ body header .tools #tm{margin:0;font-size:12px}
+}
+body.engineer #sections button.chosen,body #views button.chosen{background:#144e8b;color:white;border-color:#123763;box-shadow:inset 0 -3px #82c9ff}
+body #sections button.chosen small{color:#fff}
+body .tools select#speed,body .tools button:not(.on):not(:disabled){background:#dce4ed;color:#172c45}
+body #guide #go:enabled{background:#164d8c;color:#fff}
+body #guide #go:disabled{background:#c8d1db;color:#364960}
+body #halarm.fault:hover{background:#831316}
+@media(min-width:1281px){body #sections button{font-size:14px}body #runline b{font-size:16px}}
+body #teamBar{background:#c7d2db;color:#172937}
+body #pmNav button{min-width:136px;font-weight:600}
+body #pmNav .here{background:#18477c;color:white}
+body #pmNav .red{background:#98251f;color:white}
+body #pmNav .red i{background:#ffdd62}
+body #pmNav .here:not(.red) i{background:#69f697}
+@media(max-width:1250px){body #pmNav button{min-width:0}body #lotMini{font-size:11px}}

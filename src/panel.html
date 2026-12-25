@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<title>ETCH 300 · v3.2.0 · 十二寸干法刻蚀实训</title><style><!--CSS-->
+<!--DESKSTYLE-->
+<!--CONSOLESTYLE-->
+<!--HMI--></style></head>
+<body class="teach">
+<header><div class="brand"><div class="identity"><svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 11 18 4 32 11 18 18zM4 17 18 24 32 17M4 23 18 30 32 23"/><path d="M12 11h12"/></svg><div><strong>ETCH 300</strong><small>ICP　 /　SIM 3.2.0</small></div></div>
+<div class="modes" role="group" aria-label="工作模式"><button id="teachMode" data-hmi="teach" aria-pressed="true">教学模式</button><button id="engMode" data-hmi="eng" aria-pressed="false">工程模式</button></div>
+<button id="proLaunch" data-pro="launch">四腔并行</button><button id="labOpen" data-lab="home">进阶实验</button><button data-ui="reference" id="origins">参数依据</button></div>
+<div class="tools"><b id="tm">00:00:00</b><button id="unit" data-ui="unit">mTorr</button>
+<select id="speed" aria-label="仿真速率" title="自动调速时，机械动作按 1× 播放，抽气等等待阶段自动加速。选择数字可固定倍率。">
+ <option value="auto" id="autoRate" selected>自动调速 1×</option>
+ <option>1×</option><option>2×</option><option>4×</option><option>8×</option><option>12×</option><option>16×</option><option>32×</option>
+</select><button id="pause" data-ui="pause">暂停</button><button data-ui="guide" id="quick">上手指南</button><button data-ui="full">全屏</button></div></header>
+<div id="runline" aria-label="设备实时状态">
+ <strong>SIM / 离线仿真</strong>
+ <span>腔室 <b id="hpm"></b></span>
+ <span>晶圆 <b id="hwafer"></b></span>
+ <span>位置 <b id="hloc"></b></span>
+ <span>工步 <b id="hseq"></b></span>
+ <span>计时 <b id="hsec"></b></span>
+ <span id="hrf">RF <b id="hrfw"></b></span>
+ <button id="halarm" data-tab="log" title="查看事件记录"></button>
+</div>
+<div id="teamBar" hidden>
+<div id="lotMini"></div><div id="pmNav"></div><div class="acts"><button id="stopFeed" data-pro="feed">停止派片</button><button data-pro="sheet">批次记录</button></div></div>
+<main>
+ <div id="left">
+  <section id="scene">
+    <div class="viewbar" role="group" aria-label="设备显示">
+    <div class="displaytabs"><button data-hmi="solid"><i>3D</i> 机台</button><button data-hmi="map"><i>SYS</i> 总览</button><button data-hmi="process"><i>PM</i> 监控</button><button id="schematic" data-ui="mimic">管路图 P&amp;ID</button></div>
+    <div class="toolright"><button data-hmi="parts" id="learnParts">部件导览</button><button data-hmi="permits" id="permits">联锁状态</button><button id="expand" data-hmi="expand" title="展开或还原视图" aria-pressed="false">放大视图</button></div>
+    </div>
+    <div class="vishead" id="vishead"><div id="views" class="tabs"></div><button data-hmi="follow" id="follow">跟随</button></div>
+    <div id="stage"><div id="world"></div><div id="plant" hidden></div><div id="pvpanel" hidden></div>
+    <div id="viewTag"><small>CAM 01</small><b>机台外观</b></div>
+    <div id="parts" hidden></div><div id="diagram" hidden></div><div id="inspect" hidden><div id="signal"></div><button id="detailAction" data-ui="component"></button></div>
+     <div id="zoom"><button data-ui="in">＋</button><button data-ui="out">−</button><button data-ui="cut" id="cut">剖视</button></div>
+     <div id="instrument" hidden></div><div id="cap"></div><button data-ui="pause" id="freeze" hidden>暂停</button><div id="boot" hidden></div>
+    </div>
+    <div id="pathline" title="点击进入片盒与调度"></div><div id="rails"></div>
+  </section>
+  <section id="matching" hidden>
+ <div class="matchhead"><b>腔间对比</b><div id="mtypes"><button data-cmp="gas">稳气</button><button data-cmp="main">主刻</button><button data-cmp="live">实时</button></div><div class="acts"><button data-pro="export">CSV</button><button data-pro="trace">趋势 ↗</button></div></div>
+ <div id="tableScroll"><table id="matchTable"><thead id="mhead"></thead><tbody id="mrows"></tbody></table></div>
+ <div id="matchInfo"></div></section>
+ <section id="trace"><div class="line"><div class="tabs" id="charts"></div><div id="traceButtons"><button id="reTable" data-pro="table" hidden class="link">四腔对比</button><button class="link" data-ui="live" id="live" hidden>看实时</button><button class="link" data-ui="csv">导出 CSV</button></div></div><div id="legend"></div><canvas id="plot"></canvas><div id="probe" hidden></div></section>
+ </div>
+ <aside>
+  <div id="status"><b id="state"></b><span id="mode"></span><b id="eq"></b><span id="rf"></span></div>
+  <div class="switches">
+   <button data-do="power" id="power"><i>⏻</i><span><b>上电</b><small>POWER</small></span></button>
+   <button data-do="auto" id="auto"><i>▶</i><span><b>自动单片</b><small>CYCLE</small></span></button>
+   <button data-do="stop" id="stop"><i></i><span><b>急停</b><small>EMO</small></span></button>
+  </div>
+  <div id="signalStrip" hidden><div id="qual"></div><button data-hmi="intervene" id="intervene">联锁</button></div>
+  <div id="guide"><div><b id="step"></b><div id="hint"></div></div><button class="primary" id="go" data-ui="go"></button></div>
+  <div id="meters"></div><div id="engLine" hidden></div>
+  <nav class="tabs" id="sections"></nav>
+  <div id="pages">
+   <div id="startup">
+      <div class="line"><b>启动顺序 · 80 L 工艺腔</b><button class="link" data-ui="reference">模型边界</button></div>
+      <div id="starts" class="grid"></div>
+      <div class="line"><b>公用工程</b><span class="dim">点击可模拟失效或恢复</span></div>
+      <div id="supplies"></div><div id="gaugeInfo"></div>
+      <div class="line"><label><input type="checkbox" id="fast" checked> CM 预热加速 100×</label><button data-ui="pen">检查 Penning 许可</button></div>
+    </div>
+    <div id="lot" hidden>
+<div class="line" id="lotPro"><b>共用 25 槽 · 双锁室</b><button data-pro="launch" class="primary">四腔并行</button></div>
+ <div class="line"><b id="lotId"></b><button class="link" data-ui="travelLog">批次记录</button><button id="swap" data-ui="swap">更换片盒</button></div>
+ <div id="slots"></div>
+ <div class="line key"><span>白　待加工</span><span>蓝　当前</span><span>绿　完成</span><span>橙　隔离</span><span>紫　验证</span></div>
+ <div class="line"><b>传送路径</b><button data-ll="0">LL-A</button><button data-ll="1">LL-B</button><button id="batch" class="primary" data-do="batch">三片轮转</button></div>
+ <div id="bays"></div><div id="routeNote"></div>
+ </div>
+ <div id="operate" hidden>
+    <div class="line"><b>手动指令　MANUAL</b><span class="dim" id="piece"></span></div>
+    <div id="keys" class="grid"></div>
+    <div id="cond"></div>
+    <div class="line"><button data-do="pm">例行检查</button><button data-ui="abort">中止本片</button><button data-do="down">正常停机</button></div>
+   </div>
+   <div id="set" hidden>
+    <form id="form"><div class="line"><b>配方　P300 · Si</b><button type="button" data-ui="steps" class="link">六步预览</button><span class="dim">勾选启用支路 · sccm</span></div><div id="gasform"></div>
+     <div id="cfg"></div>
+     <div class="line"><label>噪声 <select id="noise"><option value="1">标准</option><option value="2">2×</option></select></label>
+     <label>流量 k <select id="k"><option value=".3">0.30</option><option value=".5">0.50</option></select></label><button class="primary" type="submit">写入设定</button></div>
+     <p id="saved"></p></form>
+   </div>
+   <div id="workorder" hidden><div id="alarmHead" hidden></div>
+     <div class="line"><b id="orderTitle">故障练习</b><button class="primary" id="blind" data-arm="blind">随机盲测工单</button></div>
+     <div id="injects" class="grid"></div><div id="alarmcard"></div>
+    <div id="guess" class="line" hidden><select id="diagnosis" aria-label="故障初判"></select><button data-ui="propose">提交初判</button></div><div class="line act"><button data-do="ack">确认报警</button><button data-do="safe">隔离与退片</button><button data-tab="repair">查看维修页</button></div>
+   </div>
+   <div id="repair" hidden>
+   <div id="exerciseNote" hidden style="padding:7px 9px;margin:0 0 6px;border-left:3px solid #ffc24c;background:#183951;color:#f5f9ff;font:14px/1.45 system-ui"></div>
+    <button class="primary" data-pro="release" id="freePM" hidden>人工放行 · 恢复派片</button><div id="review"></div>
+    <div id="labRepair" hidden></div><div id="repbody"><div class="line"><b>压升测量</b><select id="branch" aria-label="测量支路"><option value="-1">空腔检漏</option><option value="0">F-01</option><option value="1">F-02</option><option value="2">F-03</option><option value="3">F-04</option></select><button data-ui="ror" class="primary">开始测量</button></div>
+    <div id="rep"></div><div id="repTools" hidden class="line"><button data-ui="reports">复看测量曲线</button><button data-ui="measureCSV">导出测量</button></div><div id="fixes" class="grid"></div>
+    <div class="line"><button data-do="exit">退出例检</button><button class="primary" data-do="check">运行验证片</button></div></div>
+   </div>
+   <div id="log" hidden><div class="logFilters"><button data-logmode="all">全部事件</button><button data-logmode="alarms">报警 / 联锁</button><button data-logmode="maint">维护 / 验证</button></div><div class="line"><b>设备记录　EVENTS</b><button class="link" data-ui="log">导出事件</button></div><div id="stats"></div><div id="events"></div></div>
+  </div>
+  <div role="status" id="message"></div>
+ </aside>
+</main>
+<footer><span id="foot">300 mm　/　离线教学模型　·　无实机标定　/　禁止用于真实设备操作</span><button data-ui="reset">重新开始</button></footer>
+<dialog id="dialog"><div class="line"><h2 id="title"></h2><button data-ui="close">关闭</button></div><div id="body"></div></dialog>
+<!--
+<!--NOTICE-->
+-->
+<script><!--VENDOR--></script>
+<script>
+'use strict';
+<!--ENGINE-->
+<!--FLEET-->
+<!--PLAYBACK-->
+<!--TRAINING-->
+<!--KINEMATICS-->
+<!--MACHINE-->
+<!--SOURCES-->
+<!--PRO-->
+<!--LAB-->
+<!--DESK-->
+<!--OPERATOR-->
+<!--STRIP-->
+<!--EXERCISE-->
+<!--UI-->
+</script></body></html>
