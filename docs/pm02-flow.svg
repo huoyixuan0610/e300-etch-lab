@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-labelledby="t d">
+<title id="t">PM02 稳气时的气路与回读</title>
+<desc id="d">F-01 和其他进气支路汇入工艺腔。压力信号反馈给控制器，由 APC 阀改变排气量。流量表回读与进入工艺腔的气体分开标注。</desc>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#153648"/></marker>
+ <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#037464"/></marker>
+</defs>
+<path fill="#f2f5f4" d="M0 0H1000V320H0Z"/>
+<g stroke="#153648" stroke-width="4" fill="none" marker-end="url(#a)">
+ <path d="M24 158H138"/><path d="M310 158H424"/><path d="M223 255H363V159"/><path d="M618 158H709"/><path d="M790 158H877"/>
+</g>
+<g stroke="#153648" stroke-width="3" fill="white">
+ <rect x="141" y="121" width="169" height="74"/><rect x="426" y="100" width="192" height="119" rx="19"/>
+ <path d="M710 133L788 183V133L710 183Z" fill="#c2e3da"/><circle cx="919" cy="158" r="40"/><path d="M897 125L950 158L897 191"/>
+ <path d="M522 100V73"/><circle cx="522" cy="51" r="23"/><path d="M507 56L522 43L537 56"/>
+</g>
+<g fill="none" stroke="#037464" stroke-width="3.5" stroke-dasharray="9 6" marker-end="url(#s)">
+ <path d="M225 121V61"/><path d="M546 51H749V130"/>
+</g>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" font-size="23" fill="#153648">
+ <text x="73" y="120" font-weight="bold">F-01</text><text x="75" y="196" font-size="19">设定 180</text>
+ <text x="225" y="151" font-weight="bold">流量控制器</text><text x="225" y="180" font-size="20">MFC</text>
+ <text x="225" y="45" fill="#026453" font-weight="bold">仪表回读 126</text>
+ <text x="360" y="132" font-size="19" fill="#a53e12" font-weight="bold">实际进气</text>
+ <text x="121" y="263">其他进气支路</text>
+ <text x="522" y="150" font-size="27" font-weight="bold">PM02</text><text x="522" y="186">工艺腔 · 80 L</text>
+ <text x="657" y="36" fill="#026453" font-size="21">腔压反馈</text>
+ <text x="751" y="226" font-weight="bold">APC 排气阀</text><text x="918" y="226">真空泵</text>
+ <text x="624" y="288" font-size="20">实线表示气流</text><text x="838" y="288" font-size="20" fill="#026453">虚线表示信号</text>
+</g></svg>

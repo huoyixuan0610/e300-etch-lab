@@ -7,10 +7,26 @@ const {chromium}=require('playwright'),{pathToFileURL}=require('node:url'),path=
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')console.log(e.text().slice(0,115))});
   await p.goto(home,{waitUntil:'domcontentloaded',timeout:50000});
   await p.waitForFunction(()=>document.querySelector('video')?.readyState>=1);
-  const v=await p.locator('video').evaluate(async vid=>{await vid.play();return [vid.duration,vid.videoWidth]});
+  const v=await p.locator('video').first().evaluate(async vid=>{await vid.play();return [vid.duration,vid.videoWidth]});
   assert(v[0]>41&&v[0]<42&&v[1]===1600);
   await p.waitForFunction(()=>document.querySelector('video').currentTime>.2);
-  console.log('Video PASS',v);await p.reload();
+  console.log('Video PASS',v);
+  const demo=await p.locator('#replay video').evaluate(async video=>{
+   await video.play();
+   return [video.duration,video.videoWidth,video.videoHeight];
+  });
+  assert(demo[0]>89&&demo[0]<91&&demo[1]===1440&&demo[2]===1020);
+  await p.waitForFunction(()=>document.querySelector('#replay video').currentTime>.2);
+  console.log('Repair replay PASS',demo);
+  await p.locator('header a[href="report.html"]').click();
+  assert.equal(await p.locator('.sheet').count(),3);
+  assert.equal(await p.locator('table').last().locator('tbody tr').count(),6);
+  assert(await p.locator('figure img').evaluate(el=>el.complete&&el.naturalWidth>0));
+  for (const width of [1280,390]){
+   await p.setViewportSize({width,height:850});
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  await p.goto(home);
   for(const width of [1280,390]){
    await p.setViewportSize({width,height:850});
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

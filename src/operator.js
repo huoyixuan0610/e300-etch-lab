@@ -3,7 +3,7 @@ const hmi={display:'solid', follow:true, parts:'', log:'all', section:'', page:'
 const isEng=()=>document.body.classList.contains('engineer');
 const off3D=()=>!!$('backup');
 function originNotes(){
- return '<div class="originNote"><b>ETCH 300　/　3.2.0　独立教学仿真</b><p>封闭机柜、四个装载位置和侧护板参考北方华创 ACE E300 的公开产品图。可操作片盒只有 LP01。屏幕分区参考公开 Oxford RIE 教学操作资料。四腔调度、时序、告警、配方和维修判据均沿用本项目的教学内核。没有原厂软件或实体设备连接。</p><a href="https://www.naura.com/product/details_15_2469.html" target="_blank" rel="noopener">北方华创产品图 ↗</a>　<a href="https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/a/194/files/2023/08/Oxford_RIE_SOP.pdf#page=7" target="_blank" rel="noopener">南加大 Oxford RIE 资料 ↗</a></div>';
+ return '<div class="originNote"><b>ETCH 300　/　3.3.0　独立教学仿真</b><p>封闭机柜、四个装载位置和侧护板参考北方华创 ACE E300 的公开产品图。可操作片盒只有 LP01。屏幕分区参考公开 Oxford RIE 教学操作资料。四腔调度、时序、告警、配方和维修判据均沿用本项目的教学内核。没有原厂软件或实体设备连接。</p><a href="https://www.naura.com/product/details_15_2469.html" target="_blank" rel="noopener">北方华创产品图 ↗</a>　<a href="https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/a/194/files/2023/08/Oxford_RIE_SOP.pdf#page=7" target="_blank" rel="noopener">南加大 Oxford RIE 资料 ↗</a></div>';
 }
 function setDisplay(v){
  hmi.display=v==='solid'&&off3D()?'map':v;

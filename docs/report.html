@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:">
+<link rel="icon" href="data:,">
+<title>PM02 流量偏低的两次排查 · ETCH 300 仿真实验报告</title>
+<style>
+*{box-sizing:border-box}html{color:#142e3c;background:#e2e8e8;font:16px/1.76 "Microsoft YaHei","PingFang SC",sans-serif}
+body{margin:0}nav{max-width:860px;padding:18px 22px;margin:auto;display:flex;gap:9px 22px;flex-wrap:wrap}nav a,a{color:#075f55;text-underline-offset:4px;font-weight:600}nav a:first-child{margin-right:auto;color:#142e3c}
+main{max-width:860px;margin:auto}.sheet{padding:40px 6.3% 35px;background:white;display:flex;flex-direction:column;margin:0 0 22px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;letter-spacing:.5px;font-size:13px;color:#425867}
+header{border-top:3px solid #133244;padding:12px 0 0;margin-bottom:22px}header b{color:#143142;font:bold 17px Consolas,monospace;letter-spacing:1.6px}
+footer{border-top:1px solid #91a2ab;padding-top:10px;margin-top:auto}
+article{padding-bottom:24px}h1,h2,p,figure{margin:0}h1{font-size:32px;line-height:1.32;letter-spacing:1px;margin:6px 0 14px}
+h2{font-size:20px;line-height:1.45;margin:20px 0 7px}h2 span,.k{color:#a94416;font:bold 14px/1.55 Consolas,"Microsoft YaHei",sans-serif;letter-spacing:1px}h2 span{margin-right:12px;font-size:18px}
+p{margin-top:7px;text-align:justify}strong{color:#075d52}figure{margin:14px 0}figure img{width:100%;height:auto;display:block}figcaption,.note{font-size:14px;line-height:1.65;color:#465b66;margin-top:6px}
+.eq{padding:10px 14px;border-left:3px solid #ac461b;background:#f7f3eb;margin:11px 0;color:#153648;font-weight:600}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.48;margin-top:14px;font-size:15px}
+th,td{padding:8px;text-align:right;border-bottom:1px solid #c3cccf}th{background:#173647;color:white;font-weight:500}
+td:first-child,th:first-child{text-align:left;padding-left:12px}tr.em td{color:#00594e;background:#e7f2ef;font-weight:bold}
+tr.divider td{border-top:2px solid #55717d}td:last-child,th:last-child{padding-right:12px}
+@media screen and (max-width:640px){html{font-size:15px}.sheet{padding:22px 4.6% 24px;margin-bottom:12px}nav{gap:8px 15px;padding-inline:4.5%;font-size:14px}header,footer{font-size:11px;letter-spacing:0}header b{font-size:14px}h1{font-size:24px}h2{font-size:18px}table{font-size:13px}td,th,td:first-child,th:first-child,td:last-child,th:last-child{padding:7px 3px}figure img{min-width:595px}figure a{display:block;overflow:auto}.note,figcaption{font-size:13px}}
+@page{size:A4;margin:0}
+@media print{
+ html{font-size:11.5pt;line-height:1.7;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ nav,.web{display:none}main{max-width:none}.sheet{width:210mm;height:296.6mm;margin:0;padding:12mm 15mm 11mm;break-after:page}.sheet:last-child{break-after:auto}
+ h1{font-size:23pt}h2{font-size:14pt}header{margin-bottom:18px}article{padding-bottom:14px}a{color:inherit;text-decoration:none}figcaption,.note{font-size:10.5pt}figure{margin:11px 0}
+}
+</style></head>
+<body>
+<nav><a href="index.html">← 返回实训台首页</a><a href="pm02-replay.mp4">看操作复演</a><a href="pm02-report.pdf" download>下载 PDF</a><a href="https://github.com/huoyixuan0610/e300-etch-lab/tree/main/evidence">核对数据</a></nav>
+<main>
+<section class="sheet"><header><b>ETCH 300</b><span>仿真实验报告　/　PM02 · F-01</span></header>
+<article>
+<div class="k">F101　/　四腔干法刻蚀仿真</div>
+<h1>PM02 流量偏低的两次排查</h1>
+<p>我在同一个工艺腔做了两次练习。两次都要求通入 180 sccm 的气体，稳气时流量表都只显示 126。第一次我选了“恢复供气支路”，第二次却选了“检修回读通道”。让我改判断的是第二张工单的压升结果，按腔压上升速度算，实际进气量接近 180。</p>
+<h2><span>01</span>为什么要多看一个数</h2>
+<p>流量表显示的是仪表读到的数。气体确实少了，或者气量够、仪表读低了，都可能报 F101。我想试一下，把阀门开度和腔压也放在一起看，能不能分清这两种情况。</p>
+<figure><a href="pm02-flow.svg"><img src="pm02-flow.svg" alt="F-01 经过流量控制器进入 PM02，压力反馈调节 APC 排气阀，气体经泵排出。流量回读是单独一路信号。"></a><figcaption>图 1　稳气时的气路。F-01 是第一路进气。sccm 表示标准状态下每分钟的气体体积，单位为立方厘米。实线上的进气量和虚线上的读数要分开看。<span class="web"> 点击可放大。</span></figcaption></figure>
+<h2><span>02</span>怎么做这组对照</h2>
+<p>我用 ETCH 300 3.2.0 的两个续练入口，各开一批。两次都选 PM02，腔体有效容积 80 L，目标压力 20 mTorr，配方和流量设定相同。程序一次只设置一种故障。</p>
+<p>从冷机运行到报警、确认报警、填入“供气不足”的初判、隔离退片和启动压升测量，都是程序重放的。我跟着提示看数据，选检修项，换盒、跑验证片、人工放行，最后导出两份批次记录。</p>
+<h2>报警能告诉我什么</h2>
+<p>我把课上学的累积和法（CUSUM）用在了这里。程序把预期流量和回读值逐次比较。偶尔偏一点，偏差积不起来。连续往同一边偏，累计值越过门限，就触发 F101。这一步能提醒我去排查，具体是哪一段出了问题，还得看别的信号。</p>
+<p class="note">实验日期为 2026 年 12 月 25 日。数据全部来自教学仿真。文中的检修和放行只在模拟器内进行。</p>
+</article>
+<footer><span>干法刻蚀仿真　·　2026.12.25</span><span>PM02　　 01 / 03</span></footer></section>
+<section class="sheet"><header><b>ETCH 300</b><span>仿真实验报告　/　PM02 · F-01</span></header>
+<article>
+<div class="k">L01 · W01　/　稳气与压升</div>
+<h1>看压力怎么变，判断气进了多少</h1>
+<p>两次都是第 159 秒触发 F101。那时流量还在变化，所以我对比的是第 206 秒保存的“报警稳气”数据。两次都比设定少显示 54 sccm，差了 30%。</p>
+<table><thead><tr><th>对照项</th><th>第一次</th><th>第二次</th></tr></thead><tbody>
+<tr><td>F-01 设定 / 回读（sccm）</td><td>180 / 126</td><td>180 / 126</td></tr>
+<tr><td>稳气腔压（mTorr）</td><td>20.00</td><td>20.00</td></tr>
+<tr><td>正常阀位基线</td><td>48.75%</td><td>48.75%</td></tr>
+<tr><td>APC 排气阀开度</td><td>40.64%</td><td>48.75%</td></tr>
+<tr class="em"><td>压升反算（sccm）</td><td>125.99</td><td>179.99</td></tr>
+<tr><td>我选的模拟检修项</td><td>恢复供气支路</td><td>检修回读通道</td></tr>
+</tbody></table>
+<h2><span>03</span>腔压都正常，阀门动作有区别</h2>
+<p>第一次的阀门比基线关小了 8.11 个百分点。进气少了，排气也跟着减少，腔压就能维持在 20 mTorr 附近。第二次阀位基本没动。假如也少进了三成气，为什么这次不用关小阀门？</p>
+<h2><span>04</span>再用压升测量核对</h2>
+<p>程序先模拟隔离排气，测空腔自身的压升速度，再测单独通入 F-01 时的压升速度。扣掉背景后，就能用已知的腔体容积估算流量。这一步用的是压力随时间的变化，无须用流量表的读数来反推。</p>
+<div class="eq">估算流量 =（通气压升率 − 背景压升率）× 80 ÷ 1.8433</div>
+<p class="note">压升率用 Pa/s，容积用 L，计算结果用 sccm。系数按模型温度 298.15 K 和标准状态 273.15 K、101325 Pa 换算。批次文件只保存了反算结果，没有逐点的压升曲线。</p>
+<p><strong>第一张工单</strong>里测了两次，分别是 125.9942 和 125.9946 sccm。这和表上显示的 126 一致，我选了恢复供气支路。</p>
+<p><strong>第二张工单</strong>只测了一次，结果是 179.9917 sccm，比表上多了近 54。我据此改掉了程序给出的初判，转去查回读。</p>
+</article>
+<footer><span>干法刻蚀仿真　·　2026.12.25</span><span>PM02　　 02 / 03</span></footer></section>
+<section class="sheet"><header><b>ETCH 300</b><span>仿真实验报告　/　PM02 · F-01</span></header>
+<article>
+<div class="k">L02 · W04　/　验证与放行</div>
+<h1>检修完，怎么确认可以重新派片</h1>
+<p>两次我都碰到了换盒提示。第一盒已经没有待加工的片，换好第二盒以后还要再点一次“运行验证片”。两次分开运行，用到的验证片恰好都是第 4 槽的 W04。</p>
+<h2><span>05</span>一片验证片，分三个窗口看</h2>
+<p>程序在主刻蚀时连续取三组数据，每组 10 个采样点。表里列的是每组的平均值。两次合计两片验证片、六个窗口。</p>
+<table><thead><tr><th>工单 / 窗口</th><th>流量<br>sccm</th><th>腔压<br>mTorr</th><th>阀位<br>%</th><th>程序判定</th></tr></thead><tbody>
+<tr><td>第一次 / 1</td><td>178.5</td><td>20.06</td><td>48.0</td><td>合格</td></tr>
+<tr><td>第一次 / 2</td><td>179.9</td><td>20.07</td><td>48.4</td><td>合格</td></tr>
+<tr><td>第一次 / 3</td><td>180.2</td><td>20.03</td><td>49.3</td><td>合格</td></tr>
+<tr class="divider"><td>第二次 / 1</td><td>178.4</td><td>19.97</td><td>48.2</td><td>合格</td></tr>
+<tr><td>第二次 / 2</td><td>180.3</td><td>19.97</td><td>49.0</td><td>合格</td></tr>
+<tr><td>第二次 / 3</td><td>180.0</td><td>20.04</td><td>50.0</td><td>合格</td></tr>
+</tbody></table>
+<p class="note">默认条件下，F-01 与设定之差须小于 4 sccm，腔压与目标之差须小于 0.08 Pa（约 0.60 mTorr）。程序还会检查阀位、其他支路、射频反射、背氦、温度和光强。表中只列批次文件保留的三项均值，合格结果取自程序记录。</p>
+<h2><span>06</span>放行后确认恢复派片</h2>
+<p>六个窗口的流量均值都在 <strong>178.4 至 180.3 sccm</strong> 之间。我等到三个窗口都合格、终点确认、验证片回槽，再点“人工放行”。第一次，PM02 接到了第二盒的 <strong>W17</strong>。第二次接到的是 <strong>W14</strong>。到这一步才确认调度已经恢复。</p>
+<h2>这次练习我记住了什么</h2>
+<p>下次再看到流量偏低，我会先看同一工步的阀位，再找另一种测法核对。这里能分清两种故障，前提是腔压测量可信、容积和温度已知。两张工单只能说明这两个模拟案例，不能据此判断真实设备的故障率或长期稳定性。</p>
+</article>
+<footer><span>干法刻蚀仿真　·　2026.12.25</span><span>PM02　　 03 / 03</span></footer></section>
+</main></body></html>

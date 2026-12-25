@@ -30,7 +30,7 @@ details div{margin-top:4px;background:#edf5fa;padding:8px 12px;border-left:3px s
 @media print{header,button,.links,progress{display:none}.grid{display:block}aside{border:0;padding:6px}img{width:60%}details div{display:block}}
 </style></head>
 <body>
-<header><div><strong>ETCH 300</strong><span>3.2.0　/　300 mm 干法刻蚀</span><a href="guide.pdf" target="_blank" rel="noopener">图解手册 ↗</a></div></header>
+<header><div><strong>ETCH 300</strong><span>3.3.0　/　300 mm 干法刻蚀</span><a href="guide.pdf" target="_blank" rel="noopener">图解手册 ↗</a></div></header>
 <main>
 <nav aria-label="实训入口"><div><h1>从第一片晶圆到排除供气异常</h1>
 <p>想看每一步动作，请选「手动开机」并按绿色提示操作。分段入口会在新页面模拟完成前面的步骤，等你点下一步。各入口默认自动调速，传片 1×，抽气 8×。</p></div>
@@ -40,7 +40,7 @@ details div{margin-top:4px;background:#edf5fa;padding:8px 12px;border-left:3px s
 <figure><a href="pm02.png" target="_blank" rel="noopener"><img src="pm02.png" alt="点开大图，查看 PM02 报警时左下角的腔间对比及右侧工单"></a>
 <figcaption>3.0.3 工程模式示例，点击可放大。左下角「稳气」保留各腔同一工步的历史数据。右边上方显示停机后的实时值，两个区域的数字可能不同。</figcaption></figure>
 <div class="tip"><b>先想一想</b>　PM02 的腔压接近目标值，为什么流量报警了？如果 F-01 的回读偏低，怎样用另一种测量来判断进气量？</div>
-<details style="margin-top:12px"><summary>如果按钮没有反应</summary><div>确认已完整解压，打开的是本目录中的 etch.html，顶栏版本为 3.2.0。请用浏览器打开，避免在压缩包或代码预览页中操作。已暂停时先点「继续」。四腔批次运行后，原按钮会变为「并行调度」。刷新前请先导出记录。</div></details>
+<details style="margin-top:12px"><summary>如果按钮没有反应</summary><div>确认已完整解压，打开的是本目录中的 etch.html，顶栏版本为 3.3.0。请用浏览器打开，避免在压缩包或代码预览页中操作。已暂停时先点「继续」。四腔批次运行后，原按钮会变为「并行调度」。刷新前请先导出记录。</div></details>
 </section>
 <aside>
 <div class="row"><h2>首次试用清单</h2><span id="status" aria-live="polite">0 / 4</span></div>
@@ -60,7 +60,8 @@ details div{margin-top:4px;background:#edf5fa;padding:8px 12px;border-left:3px s
 <textarea id="memo" rows="2" placeholder="我观察到什么？用什么核对？复测结果怎样？"></textarea>
 <div class="row save"><span class="muted">勾选和笔记仅在本页保留</span><button type="button" id="save">保存试用笔记 .txt</button></div>
 </aside></div></main>
-<footer>图解手册沿用 2.1 版，按钮位置及模式以 3.2.0 界面为准。仅供教学模拟。勾选进度由本人确认，不读取实训台数据。笔记与仿真日志需分别保存，关闭或刷新页面前请先导出。</footer>
+<p>两张工单都做完了，可以打开<a href="report.html" target="_blank" rel="noopener">我的排查记录</a>，对照压升结果和六个验证窗口。<a href="index.html#replay">看换盒和放行的复演</a>。</p>
+<footer>图解手册沿用 2.1 版，按钮位置及模式以 3.3.0 界面为准。仅供教学模拟。勾选进度由本人确认，不读取实训台数据。笔记与仿真日志需分别保存，关闭或刷新页面前请先导出。</footer>
 <script>
 const boxes=[...document.querySelectorAll('input')];
 function update(){
@@ -70,8 +71,8 @@ function update(){
 }
 boxes.forEach(x=>x.addEventListener('change',update));update();
 document.getElementById('save').onclick=()=>{
- const lines=['ETCH 300 3.2.0 · 个人试用笔记（手动记录）','',...boxes.map(x=>(x.checked?'[x] ':'[ ] ')+x.parentElement.textContent.trim()),'',document.getElementById('memo').value];
+ const lines=['ETCH 300 3.3.0 · 个人试用笔记（手动记录）','',...boxes.map(x=>(x.checked?'[x] ':'[ ] ')+x.parentElement.textContent.trim()),'',document.getElementById('memo').value];
  const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download='ETCH300-3.2.0-notes.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ const a=document.createElement('a');a.href=url;a.download='ETCH300-3.3.0-notes.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 </script></body></html>

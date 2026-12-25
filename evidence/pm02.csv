@@ -1,0 +1,3 @@
+case,alarm,alarm_s,wafer,sample_s,set_sccm,indicated_sccm,pressure_Pa,apc_pct,baseline_pct,rise_sccm,repeat_sccm,action,check_wafer,check_return,release,next_task
+1,F101,159.0,L01-W01,206.0,180.0,126.0,2.666448,40.64107,48.754311,125.994196,125.99455,恢复供气支路,L02-W04,pass,released,L02-W17
+2,F101,159.0,L01-W01,206.0,180.0,126.0,2.666457,48.754292,48.754311,179.991693,,检修回读通道,L02-W04,pass,released,L02-W14

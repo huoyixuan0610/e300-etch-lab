@@ -36,7 +36,7 @@ function labView(section){
    quizItems.map(([title,choices,ok,why],i)=>`<fieldset><legend>${i+1}　${title}</legend>${choices.map((op,k)=>`<label><input type="radio" name="q${i}" data-question="${i}" value="${k}" ${quizDone?'disabled':''} ${quizAnswers[i]===k?'checked':''}>${op}</label>`).join('')}${quizDone?`<p class="labNotice">${quizAnswers[i]===ok?'正确':'再想一想'} · ${choices[ok]}。${why}</p>`:''}</fieldset>`).join('')+
    (quizDone?'<button data-lab="saveQuiz">导出答题记录</button> <button data-lab="repeat">重新答题</button>':`<button class="primary" id="gradeBtn" data-lab="grade" ${count<5?'disabled':''}>提交答案　${count} / 5</button>`);
  }
- modal('进阶实验　/　ETCH 300 3.2.0',`<section class="lab"><div class="labNav">${menu}</div>${body}</section>`);
+ modal('进阶实验　/　ETCH 300 3.3.0',`<section class="lab"><div class="labNav">${menu}</div>${body}</section>`);
  if(section==='vol')labVolume(100)
 }
 function labVolume(n){
@@ -57,7 +57,7 @@ document.addEventListener('change',e=>{
 function labFile(name,lines){
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
- link.download='ETCH300_3.2.0_'+name+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ link.download='ETCH300_3.3.0_'+name+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 function labAction(d){
  const k=d.lab;
@@ -65,7 +65,7 @@ function labAction(d){
  if(k==='size')labVolume(+d.n);
  if(k==='grade'&&quizAnswers.filter(Number.isInteger).length===5){quizDone=true;labView('quiz')}
  if(k==='repeat'){quizAnswers=[];quizDone=false;labView('quiz')}
- if(k==='saveQuiz'&&quizDone)labFile('五题自测',['ETCH 300 3.2.0　离线教学自测　'+new Date().toLocaleString(),...quizItems.map(([q,c,i,why],j)=>[j+1,q,'本次选择 '+c[quizAnswers[j]],'参考 '+c[i],why].join('　'))]);
+ if(k==='saveQuiz'&&quizDone)labFile('五题自测',['ETCH 300 3.3.0　离线教学自测　'+new Date().toLocaleString(),...quizItems.map(([q,c,i,why],j)=>[j+1,q,'本次选择 '+c[quizAnswers[j]],'参考 '+c[i],why].join('　'))]);
  if(k==='many')teamMenu();
  if(k==='hide'){
    const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -86,7 +86,7 @@ function lineEvidence(q){
  return q?[q.sp,plain(q.pv,2),plain(q.nominal,2),plain(q.flow,2),plain(q.inlet,1),plain(q.loss,1)].join(' / '):'待测'
 }
 function exportTicket(a){
- const rows=['ETCH 300 3.2.0　模拟工单　'+new Date().toLocaleString(),'初判 '+(defects[a.firstGuess]?.[0]||'未提交'),'设定 / 回读 / 80 L 估算 / 校核后估算（sccm） / 入口指数 / 过滤压差指数'];
+ const rows=['ETCH 300 3.3.0　模拟工单　'+new Date().toLocaleString(),'初判 '+(defects[a.firstGuess]?.[0]||'未提交'),'设定 / 回读 / 80 L 估算 / 校核后估算（sccm） / 入口指数 / 过滤压差指数'];
  for(const [i,x] of a.history.entries())rows.push('第 '+(i+1)+' 次 · 估容 '+plain(x.volume,2)+' L',lineEvidence(x.low),lineEvidence(x.high),componentNames[x.k],'复测 '+lineEvidence(x.after),x.after?x.ok?'高档通过':'高档未通过':'尚未复测');
  if(!a.complete)rows.push('本轮低档 '+lineEvidence(a.current[90]),'本轮高档 '+lineEvidence(a.current[180]));
  if(a.complete)rows.push('模拟工单对应措施 '+componentNames[a.cause],'练习成绩 '+r.scored.score,'主刻终点 '+r.epdSeconds+' s　已回片');

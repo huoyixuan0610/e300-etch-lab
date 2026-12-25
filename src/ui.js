@@ -386,7 +386,7 @@ function download(events,measurement=false){
  const names={pc:'pc_Pa',ll:'ll_Pa',fore:'fore_Pa',ps:'target_Pa',he:'He_Torr',heFlow:'He_sccm',t:'t_s',rf:'source_W',ref:'reflected_W',bias:'bias_W',bref:'bias_reflected_W',dc:'dc_V',v:'apc_pct',cmd:'cmd_pct',baseline:'base_pct'};
  const cell=x=>typeof x==='number'?rnd(x,8):'"'+String(x).replaceAll('"','""')+'"';
  const csv=[Object.keys(flatten(rows[0])).map(k=>names[k]||(/^(flow|sp)/.test(k)?k+'_sccm':k)).join(','),...rows.map(x=>Object.values(flatten(x)).map(cell).join(','))].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='ETCH300_3.2.0_'+(measurement?'measure':events?'events':'signals')+'_'+Math.floor(r.t)+'s.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='ETCH300_3.3.0_'+(measurement?'measure':events?'events':'signals')+'_'+Math.floor(r.t)+'s.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 $('speed').onchange=()=>{last=performance.now();refresh()};
 document.addEventListener('click',e=>{

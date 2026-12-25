@@ -27,3 +27,5 @@ screenshots/
 
 tests/*.jpg
 *.local
+
+python/output/

@@ -5,6 +5,8 @@
 | 命令 | 核对内容 |
 | --- | --- |
 | `python src/build.py --check` | 打包 HTML 是否与源码、样式、Three.js 及其许可文本相符。只读检查，忽略换行符差别 |
+| `python python/check.py` 和 `python python/check_gas.py` | 40 L 单腔和气路单元测试 |
+| `python evidence/check_pm02.py` | 两次排查和六个验证窗口的摘要核对 |
 | `node tests/run.cjs` | 依次执行以下六组内核、调速与传送测试，任何一组失败都会返回非零退出码 |
 
 ### 内核测试
@@ -59,7 +61,7 @@ node tests/visual.cjs
 
 浏览器测试使用 `playwright`。若尚未安装，可运行 `npm install --no-save --package-lock=false playwright` 和 `npx playwright install chromium`。也可将 `CHROME_BIN` 指向已安装的 Chromium 或 Chrome。
 
-- `node tests/site.cjs` 检查桌面和手机宽度、视频解码播放、四腔同时有片以及 PM02 首报。
+- `node tests/site.cjs` 检查桌面和手机宽度、两段视频解码播放、三页报告、气路图、四腔同时有片以及 PM02 首报。
 - `node tests/continue.cjs` 分别从两张工单的压升阶段进入，使用页面控件完成检修，核验三个窗口、终点、回槽、人工放行、新片派发和导出记录。两张工单的前半程均由程序生成。此测试使用实际浏览器时钟，不能作为个人实操证明。
 
 访问 GitHub Pages 时，以站点首页 URL 设置 `LAB_HOME`，以实训台 HTML 的完整 URL 设置 `LAB_SITE`。不设时使用离线版本。

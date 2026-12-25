@@ -44,16 +44,22 @@ h2{font-size:23px;line-height:1.45;margin:3px 0 8px}
 footer{margin-top:25px;border-top:1px solid #8b979a;padding-top:13px;flex-wrap:wrap;gap:6px}
 a:focus-visible,video:focus-visible{outline:3px solid #d65b21;outline-offset:3px}
 @media(max-width:830px){.row,.exercise{grid-template-columns:1fr;gap:19px}.row{padding:20px 0}.exercise{padding-top:18px}header{padding:16px 0 13px}header nav{gap:15px;font-size:13px}header strong{font-size:20px}main{padding-inline:5%}.action{margin-top:15px}.label{font-size:12px}h1{margin:3px 0 8px}p{font-size:15px}figcaption{font-size:12px}h2{font-size:21px}.drills a{padding:12px 0;grid-template-columns:23px auto 18px}}
+#replay{border-top:1px solid #82949b;margin-top:26px;padding:26px 0 0;display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:6%}
+#replay video{aspect-ratio:24/17}
+#replay .links{margin:18px 0 0}
+#replay .links a:first-child{color:var(--accent)}
+#replay figcaption{flex-wrap:wrap;gap:4px 12px}
+@media(max-width:830px){#replay{grid-template-columns:minmax(0,1fr);gap:18px}header{flex-wrap:wrap;gap:10px}header nav{flex-wrap:wrap}}
 </style>
 </head>
 <body><main>
-<header><strong>ETCH 300</strong><nav><a href="start.html">操作指南</a><a href="https://github.com/huoyixuan0610/e300-etch-lab">GitHub ↗</a></nav></header>
+<header><strong>ETCH 300</strong><nav><a href="report.html">实验报告</a><a href="start.html">操作指南</a><a href="https://github.com/huoyixuan0610/e300-etch-lab">GitHub ↗</a></nav></header>
 <div class="row">
 <figure>
 <video playsinline controls preload="metadata" poster="cover.png" aria-label="41 秒无声演示，四腔并行与 PM02 报警对比。视频含中文字幕。" src="four-chambers.mp4">请打开视频文件。</video>
 <figcaption><span>四腔传片与报警对比　/　3.1 版实录</span><a href="four-chambers.mp4">播放视频 · 41 秒</a></figcaption>
 </figure>
-<aside><div class="label">300 mm　/　DRY ETCH　/　SIM 3.2</div>
+<aside><div class="label">300 mm　/　DRY ETCH　/　SIM 3.3</div>
 <h1>四腔干法刻蚀仿真</h1>
 <p>四个工艺腔共用一台真空机械手。跟着晶圆从片盒进入真空腔，比较各腔的压力、流量和阀门开度。</p>
 <a class="action" href="etch.html#four">试玩四腔并行<span>→</span></a>
@@ -61,11 +67,20 @@ a:focus-visible,video:focus-visible{outline:3px solid #d65b21;outline-offset:3px
 </aside></div>
 <section class="exercise">
 <div><div class="label">PM02　/　F-01</div><h2>流量表显示 126，气体真的少了吗？</h2>
-<p>两张工单的设定值都是 180 sccm，仪表都显示 126 sccm。根据腔压上升速度估算流量，判断该查供气支路还是仪表。检修后再跑一片验证。</p>
+<p>两张工单的设定值都是 180 sccm，仪表都显示 126 sccm。根据腔压上升速度估算流量，判断该查供气支路还是仪表。检修后再跑一片验证。</p><div class="links" style="margin-top:12px"><a href="#replay">看排障复演 · 90 秒</a><a href="report.html">看两次实验记录</a></div>
 </div>
 <div class="drills">
 <a href="etch.html#measure"><b>01</b><div><strong>从压升测量继续</strong><small>程序已模拟报警、初判、隔离和退片。</small></div><i>→</i></a>
 <a href="etch.html#compare"><b>02</b><div><strong>换一张工单做对照</strong><small>仪表读数相同，比较两次测量和验证记录。</small></div><i>→</i></a>
 </div></section>
+<section id="replay">
+<div><div class="label">F101　/　两次排查记录</div>
+<h2>为什么第二次换了检修项？</h2>
+<p>第一次压升反算约 126，第二次却接近 180。报告里记了我怎么改判断，换盒后怎么看验证片，以及放行后 PM02 又接到了哪一片。</p>
+<div class="links"><a href="report.html">读实验报告</a><a href="pm02-report.pdf" download>下载 PDF</a><a href="pm02-flow.svg">气路图</a></div>
+<div class="links"><a href="https://github.com/huoyixuan0610/e300-etch-lab/tree/main/python">Python 单腔实验 · 14 步</a><a href="https://github.com/huoyixuan0610/e300-etch-lab/releases/tag/v3.3.0">完整离线包</a></div></div>
+<figure><video playsinline controls preload="none" poster="pm02-replay.jpg" aria-label="两张工单的排查、验证与放行，含中文字幕，无声复演" src="pm02-replay.mp4">请打开视频文件。</video>
+<figcaption><span>3.3 版操作复演，等待段加速。片号以报告为准。</span><a href="pm02-replay.mp4">播放视频 · 90 秒</a></figcaption></figure>
+</section>
 <footer><span>仅供教学，全部数据由仿真生成。每次进入均为新练习，离开前请导出 CSV。</span><a href="guide.pdf">设备原理图解 · PDF</a></footer>
 </main></body></html>
