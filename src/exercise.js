@@ -19,6 +19,7 @@ function openExercise(key) {
     focusPM(0, 'operate');
     fleet.note(null,'演示起点 · 已模拟开批至四腔同时有片');
     $('speed').value = '1×';
+    $('fourIntro').hidden = false;
   } else {
     const m = fleet.mods[1];
     if (!reach(() => m.activeAlarm && !m.hold)) return;
@@ -68,4 +69,37 @@ function prepareDebrief(owner, m) {
   if (!q) return null;
   return {owner,m,flow:q.flow.toFixed(2), n:m.windows.filter(w=>w.ok).length,
           pv:m.captured.gas.flow.toFixed(1), v:m.captured.gas.v.toFixed(2)};
+}
+
+// Kept inline so the first steps work even in a standalone copy of etch.html.
+function operatorSteps() {
+  const parallel = fleet ? ' open' : '';
+  const single = fleet ? '' : ' open';
+  return `<div id="helpSteps">
+    <p class="helpStatus">${r.on ? (paused ? '当前已暂停。关闭指南后，点顶部「继续」再运行。' : '阅读时仿真暂时停止，关闭指南后继续运行。') : '当前未上电。关闭指南后，可从下方的「自动单片」开始。'}</p>
+    <details${parallel}><summary>四腔演示怎么操作？</summary>
+      <ol>
+        <li>关闭指南后，点腔室列表里的 <b>PM02</b>，再看顶部「腔室」和「工步」。PM02 是 2 号工艺腔，点腔号只切换观察对象。</li>
+        <li>「未派 21 / 25」表示一盒 25 片，还有 21 片等待分配。「有片腔室 4/4」表示四个腔里都有晶圆。</li>
+        <li>点顶部「暂停」停住画面，点「继续」恢复。只点「停止派片」时，已派出的晶圆会继续加工。</li>
+      </ol>
+    </details>
+    <details${single}><summary>如何从上电开始？</summary>
+      <p>若正在演示，先关闭指南，点「从头操作」或页面最下方右侧的「重新开始」，再确认「清空并重新开始」。需要保留记录时请先导出。</p>
+      <ol>
+        <li>看到「未上电」后，点「自动单片」可以看完整过程。</li>
+        <li>想自己操作，切到「教学模式」，点「控制上电」，再跟着屏幕上的下一步提示走。手机上向下滑动可找到操作区。</li>
+        <li>想看一整盒，冷机时点顶部「四腔并行」，再点「正常批次」。</li>
+      </ol>
+    </details>
+    <details${r.activeAlarm || r.maintenance || r.mode==='check' ? ' open' : ''}><summary>遇到流量报警怎么办？</summary>
+      <ol>
+        <li>点报警腔号，在「腔间对比」选「稳气」，比较流量、阀位和腔压。进入「故障」，确认报警、提交初判，点「隔离与退片」。</li>
+        <li>等异常片退回，进入「维修」，选 F-01 并点「开始测量」。已经在测量时，直接等反算结果，再选择检修项。</li>
+        <li>点「运行验证片」。提示缺片时，等在途晶圆回槽，点「换入下一盒」，再点一次「运行验证片」。</li>
+        <li>确认三个窗口合格、终点确认、晶圆回槽，再点「人工放行」。等新片派入后导出记录。</li>
+      </ol>
+    </details>
+    <div class="helpReading"><a href="start.html" target="_blank" rel="noopener">图文操作指南 ↗</a><a href="guide.pdf" target="_blank" rel="noopener">原理图解 PDF（旧版）↗</a></div>
+  </div>`;
 }

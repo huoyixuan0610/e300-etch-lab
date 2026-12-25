@@ -151,7 +151,7 @@ button,select,input{border-radius:3px}
 .engineer #starts .primary:not(:disabled),.engineer #keys button.match{color:var(--ink);background:linear-gradient(white,#ecf1f5);border-color:#afbfce}
 .engineer #starts .primary:disabled,.engineer #keys button.match:disabled{background:#f1f4f6;color:#8497a6;border-color:#d9e0e5}
 .engineer #rails .now{background:#125e85}
-.engineer #cap,.engineer #quick{display:none}
+.engineer #cap{display:none}
 .engineer #viewTag{color:#ddedf6;background:#14354b;border-color:#5da9cf}
 .engineer #viewTag small{color:#86c3e1}
 .engineer #stage{background:#102432}
@@ -182,7 +182,6 @@ body.expanded #left{grid-template-rows:minmax(440px,1fr)}
 }
 @media(max-width:1110px) and (min-width:1021px){
  header .brand,header .tools{gap:4px}
- #quick{display:none}
  #views button{padding-inline:6px}
  #charts button{padding-inline:4px}
 }
@@ -260,7 +259,6 @@ body.expanded #left{grid-template-rows:minmax(440px,1fr)}
  #views button,#follow{font-size:11px}
  .displaytabs button,#schematic,.toolright button{padding-inline:5px}
  #learnParts:before{display:none}
- #quick{display:none}
  #hint{line-height:1.38}
 }
 

@@ -14,7 +14,11 @@
 <select id="speed" aria-label="仿真速率" title="自动调速时，机械动作按 1× 播放，抽气等等待阶段自动加速。选择数字可固定倍率。">
  <option value="auto" id="autoRate" selected>自动调速 1×</option>
  <option>1×</option><option>2×</option><option>4×</option><option>8×</option><option>12×</option><option>16×</option><option>32×</option>
-</select><button id="pause" data-ui="pause">暂停</button><button data-ui="guide" id="quick">上手指南</button><button data-ui="full">全屏</button></div></header>
+</select><button id="pause" data-ui="pause">暂停</button><button data-ui="guide" id="quick" aria-haspopup="dialog" aria-controls="dialog">操作指南</button><button data-ui="full">全屏</button></div></header>
+<div id="fourIntro" role="region" aria-label="四腔演示提示" hidden>
+ <div><b>四腔自动演示</b><span>先点 PM02 看 2 号腔正在做什么。顶部可暂停。想自己开机，点「从头操作」或页面右下角「重新开始」。</span></div>
+ <div><button data-ui="startOver">从头操作</button><button data-ui="hideIntro">收起提示</button></div>
+</div>
 <div id="runline" aria-label="设备实时状态">
  <strong>SIM / 离线仿真</strong>
  <span>腔室 <b id="hpm"></b></span>

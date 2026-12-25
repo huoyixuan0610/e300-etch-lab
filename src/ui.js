@@ -432,8 +432,23 @@ document.addEventListener('click',e=>{
  case 'abort':r.fail('E020 · 人工中止');break;
  case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>result(r.deny('浏览器未允许全屏，可按 F11')));break;
  case 'close':$('dialog').close();break;
+ case 'hideIntro':
+   $('fourIntro').hidden=true;
+   $('quick').focus({preventScroll:true});
+   break;
+ case 'startOver':
  case 'reset':modal('重新开始','<p>清空单片、四腔和进阶实验的全部进度与记录，回到未上电状态。需要留档请先导出。</p><button class="primary" data-ui="confirm">清空并重新开始</button>');break;
- case 'confirm':hmi.parts='';hmi.log='all';hmi.display=isEng()?'map':'solid';hmi.follow=!isEng();$('dialog').close();resetDesk();resetPro();r=new Station();fill(r.config);paused=false;cut=mimic=false;model.cut(false);selectView('all',false);pinTime=tracePin=deadline=0;write('unit',units());tab('startup');curve('vac',false);break;
+ case 'confirm':{
+   const fromDemo = !!fleet && location.hash==='#four';
+   $('fourIntro').hidden=true;
+   hmi.parts='';hmi.log='all';hmi.display=isEng()?'map':'solid';hmi.follow=!isEng();$('dialog').close();resetDesk();resetPro();r=new Station();fill(r.config);paused=false;cut=mimic=false;model.cut(false);selectView('all',false);pinTime=tracePin=deadline=0;write('unit',units());tab('startup');curve('vac',false);
+   if(fromDemo){
+     $('speed').value='auto';
+     setMode(false);
+     window.scrollTo(0,0);
+   }
+   break
+ }
  case 'steps':{
  const a=r.config;
  const phases=[
@@ -446,11 +461,11 @@ document.addEventListener('click',e=>{
  modal('P300　已生效配方',`<p>中心 / 外圈 ${a.center} / ${a.edge} °C　偏置占空比 ${a.duty}%（按脉冲平均功率计算）</p><p>稳压目标 ${pr(a.press)} ${units()}。各段设定值如下，实际读数随动态响应变化。</p>
  <table><thead><tr><th>阶段</th><th>sccm</th><th>源 / 偏置 W</th><th>结束条件</th></tr></thead><tbody>${phases.map(([name,q,f,b,end],i)=>`<tr class="${r.busy===recipeKeys[i]?'active':''}"><td>${i+1} ${name}</td><td>${q?rnd(q*r.total,1):'N₂ '+rig300.purge}</td><td>${rnd(f*a.source,1)} / ${rnd(b*a.bias,1)}</td><td>${end}</td></tr>`).join('')}</tbody></table><p>主刻气体设定（sccm）<br>${gasNames.map((x,i)=>x+' '+(a.open[i]?a.flows[i]:'关闭')).join('　')}。</p><p>手动模式下，稳压后需单独点击启动配方，吹扫后需手动解除夹持。数值仅供本模型练习。</p>`);break
  }
- case 'guide':modal('ETCH 300　操作说明',`<p><b>两种模式 · 保留同一片晶圆</b><br>教学模式可以跟随晶圆、旋转和剖视。点「部件导览」逐个认识部件。教学模式会随下一条有效指令切换镜头。点「自动跟随」可锁定视角，再点「自由观察」恢复跟随。默认自动调速，顶栏显示当前倍率。黄圈标出在途晶圆，虚拟光点表示气流，转速为慢放示意。左下角显示当前动作与读数，短条跟随行程或所示变量变化。主刻蚀显示模型余量，不代表实际膜厚。工程模式从设备总览进入，读工步和联锁状态，用右侧指令操作。两边使用同一台仿真机，切换不会复位。<br>总览中选腔只查看状态。单片改派请到「片盒」页。LP01 有效，其余前端位置为备用示意。</p><p><b>扩展练习</b>　点「进阶实验」，选择「微漂移」「共用气路」「维护放行」。默认配方逐步运行，三项独立，不会改变主机状态。<br><b>四腔并行</b><br>点左上「四腔并行」。先选「正常批次」看生产，或选故障练习。在「并行调度」点「返回单片」可接着练。切换只暂停另一项练习，刷新会清空两边的进度。点表格里的腔号可查看该腔报警。稳气和主刻各取同阶段快照。流量和阀位比设定与模型基线。悬停查看对照值和可用的上次完片读数。实时页仅巡检。检修时其余腔继续生产，验证片合格后点人工放行。仅停派片会让在途片走完。<br>下列单片练习在重新开始后可用。</p><p><b>01　先看一片</b><br>按「自动单片」即可从冷机启动。默认自动调速。取片、对准、传片、开关门阀和顶针动作按 1× 播放，抽气加快到 8×，回压、稳气和主刻蚀用 4×。四腔共用同一时钟，优先照顾较慢的工步。点顶栏倍率可改用固定速度，再选「自动调速」即可恢复。固定速度下上电自检最高 2×。蓝色进度条标出当前环节。点击工艺腔看剖面，点管路图查看四路供气。暂停可定格读数，完片后可回看波形。</p><p><b>片盒与轮转</b><br>「片盒」页按槽位选片、选锁室及腔体。自动单片沿当前路径，三片轮转会跳过隔离腔。绿色已完成，橙色待判，紫色验证片。点击批次记录看回槽路径。</p>
- <p><b>02　动手操作</b><br>「上电」后按绿色下一步，或在工艺页选对应指令。错误顺序会记录联锁拒绝。启动配方后自动执行到吹扫结束。配方修改需按「写入设定」。</p>
+ case 'guide':modal('操作指南',operatorSteps()+`<details class="helpMore"><summary>更多功能与进阶练习</summary><p><b>两种模式 · 保留同一片晶圆</b><br>教学模式可以跟随晶圆、旋转和剖视。点「部件导览」逐个认识部件。教学模式会随下一条有效指令切换镜头。点「自动跟随」可锁定视角，再点「自由观察」恢复跟随。默认自动调速，顶栏显示当前倍率。黄圈标出在途晶圆，虚拟光点表示气流，转速为慢放示意。左下角显示当前动作与读数，短条跟随行程或所示变量变化。主刻蚀显示模型余量，不代表实际膜厚。工程模式从设备总览进入，读工步和联锁状态，用右侧指令操作。两边使用同一台仿真机，切换不会复位。<br>总览中选腔只查看状态。单片改派请到「片盒」页。LP01 有效，其余前端位置为备用示意。</p><p><b>扩展练习</b>　点「进阶实验」，选择「微漂移」「共用气路」「维护放行」。默认配方逐步运行，三项独立，不会改变主机状态。<br><b>四腔并行</b><br>点左上「四腔并行」。先选「正常批次」看生产，或选故障练习。在「并行调度」点「返回单片」可接着练。切换只暂停另一项练习，刷新会清空两边的进度。点表格里的腔号可查看该腔报警。稳气和主刻各取同阶段快照。流量和阀位比设定与模型基线。悬停查看对照值和可用的上次完片读数。实时页仅巡检。检修时其余腔继续生产，验证片合格后点人工放行。仅停派片会让在途片走完。<br>下列单片练习在重新开始后可用。</p><p><b>01　先看一片</b><br>按「自动单片」即可从冷机启动。默认自动调速。取片、对准、传片、开关门阀和顶针动作按 1× 播放，抽气加快到 8×，回压、稳气和主刻蚀用 4×。四腔共用同一时钟，优先照顾较慢的工步。点顶栏倍率可改用固定速度，再选「自动调速」即可恢复。固定速度下上电自检最高 2×。蓝色进度条标出当前环节。点击工艺腔看剖面，点管路图查看四路供气。暂停可定格读数，完片后可回看波形。</p><p><b>片盒与轮转</b><br>「片盒」页按槽位选片、选锁室及腔体。自动单片沿当前路径，三片轮转会跳过隔离腔。绿色已完成，橙色待判，紫色验证片。点击批次记录看回槽路径。</p>
+ <p><b>02　动手操作</b><br>在教学模式点「控制上电」，再按下一步提示操作，或在工艺页选对应指令。错误顺序会记录联锁拒绝。启动配方后自动执行到吹扫结束。配方修改需按「写入设定」。</p>
  <p><b>03　独立排查</b><br>下一片开始前打开故障页，按「随机盲测工单」。比较报警前的设定、反馈和阀位基线。确认后先提交初判，再隔离退片并查看维修页。想做部件级练习，请从冷机点「进阶实验」再点「开始部件盲测」。例检在手动抽气结束、未开门时进入。</p>
  <p><b>04　复核维修</b><br>F101 先测 F-01，P203 先测空腔，选择一项检修，再运行验证片。误修会复现报警。三段窗口合格、达到终点并退片才放行。每多一次检修扣 20 分。</p>
- <p>上方可换压力单位。趋势每秒采样，导出压力统一用 Pa，背氦用 Torr。面板与波形均为模拟值。此教学机无实体连接，禁止用作真实设备规程。</p>`);break
+ <p>上方可换压力单位。趋势每秒采样，导出压力统一用 Pa，背氦用 Torr。面板与波形均为模拟值。此教学机无实体连接，禁止用作真实设备规程。</p></details>`);break
  }
  refresh()
 });
@@ -459,7 +474,7 @@ function frame(now){
  const delta=clamp((now-last)/1000,0,.32);last=now;
  // Present the first pose before advancing the clock, even on a busy GPU.
  if(showingStart)showingStart=false;
- else if(r.on&&!paused){
+ else if(r.on&&!paused&&!($('dialog').open&&$('helpSteps'))){
    const choice=$('speed').value;
    debt=advancePlayback(delta,debt,r,fleet,choice);
    if(prev!==r.busy||speed!==playbackRate(r,fleet,choice)||now-lastPaint>95||!r.on){lastPaint=now;refresh()}else if(!mimic&&hmi.display==='solid')model.update(r,debt,speed,!isEng()&&!hmi.parts)

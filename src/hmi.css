@@ -80,3 +80,50 @@ body #pmNav .red{background:#98251f;color:white}
 body #pmNav .red i{background:#ffdd62}
 body #pmNav .here:not(.red) i{background:#69f697}
 @media(max-width:1250px){body #pmNav button{min-width:0}body #lotMini{font-size:11px}}
+
+/* The four-chamber link should explain the running batch without covering the machine. */
+body:not(.fleet) #fourIntro{display:none}
+#fourIntro{background:#fff5db;color:#213446;border-left:5px solid #f0a32d;border-bottom:1px solid #b18d52;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;font:14px/1.5 "Microsoft YaHei",sans-serif}
+#fourIntro b{color:#834006;margin-right:13px;white-space:nowrap}
+#fourIntro div:last-child{display:flex;gap:6px;flex-shrink:0}
+#fourIntro button{background:#fffdf6;color:#253544;border:1px solid #b7aa90;padding:5px 10px;font-size:13px;line-height:18px}
+#fourIntro button:first-child{background:#244c71;color:white;border-color:#153349}
+#fourIntro button:hover{background:#376491;color:white}
+body header .tools button#quick{background:#ffe3a3;border-color:#b3965f;color:#232d38;font-weight:700}
+body header .tools button#quick:hover{background:#ffce67}
+#helpSteps,.helpMore{font-size:15px;color:#243b50;line-height:1.62}
+#helpSteps .helpStatus{background:#e8f2f7;padding:9px 12px;border-left:4px solid #226484;margin:8px 0 12px}
+#helpSteps details,.helpMore{border-top:1px solid #b8c8d2}
+#dialog summary{cursor:pointer;color:#154b7b;font-weight:700;padding:10px 0}
+#helpSteps ol{padding-left:1.7em;margin:0 0 12px}
+#helpSteps li{margin-bottom:7px}
+#helpSteps li::marker{color:#17588c;font-weight:bold}
+#helpSteps details p{margin:0 0 8px}
+.helpReading{display:flex;gap:8px 20px;flex-wrap:wrap;border-top:1px solid #b8c8d2;padding:12px 0}
+.helpReading a{font-weight:bold;text-underline-offset:3px}
+@media(min-width:1021px){
+ body.fleet #fourIntro:not([hidden])~main{height:max(620px,calc(100dvh - 222px))}
+}
+@media(min-width:1021px) and (max-width:1190px){
+ body header .brand,body header .tools{gap:4px}
+ body header .brand button,body header .tools button,body header .brand :is(#proLaunch,#labOpen,#origins){padding-inline:6px;font-size:12px}
+ body header .identity svg{display:none}
+ #fourIntro{font-size:13px}
+}
+@media(max-width:920px){
+ #fourIntro{font-size:13px}
+ #fourIntro b{display:block}
+}
+@media(max-width:660px){
+ #fourIntro{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px}
+ #fourIntro div:last-child{flex-direction:column}
+ #fourIntro button{min-height:33px;padding:4px 8px}
+ body header .tools{flex-wrap:wrap;gap:5px}
+ body header .tools #tm{flex:0 0 auto}
+ body header .tools :is(button,select){padding-inline:5px}
+ #helpSteps,.helpMore{font-size:14px}
+}
+@media(max-width:389px){
+ body header .tools{gap:3px}
+ body header .tools :is(button,select),body header .tools #tm{padding-inline:3px}
+}

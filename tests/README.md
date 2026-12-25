@@ -61,6 +61,7 @@ node tests/visual.cjs
 
 浏览器测试使用 `playwright`。若尚未安装，可运行 `npm install --no-save --package-lock=false playwright` 和 `npx playwright install chromium`。也可将 `CHROME_BIN` 指向已安装的 Chromium 或 Chrome。
 
+- `node tests/guide.cjs` 在手机和桌面尺寸核对四腔首次提示、操作指南、阅读时停表、原有暂停状态、取消重置、从头开机和其他练习入口。
 - `node tests/site.cjs` 检查桌面和手机宽度、两段视频解码播放、三页报告、气路图、四腔同时有片以及 PM02 首报。
 - `node tests/continue.cjs` 分别从两张工单的压升阶段进入，使用页面控件完成检修，核验三个窗口、终点、回槽、人工放行、新片派发和导出记录。两张工单的前半程均由程序生成。此测试使用实际浏览器时钟，不能作为个人实操证明。
 

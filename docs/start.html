@@ -28,19 +28,36 @@ details div{margin-top:4px;background:#edf5fa;padding:8px 12px;border-left:3px s
 .row{justify-content:space-between}.save{margin-top:10px;font-size:14px}footer{padding:12px 0 28px;border-top:1px solid #d4e0e9}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ec882c;outline-offset:2px}
 @media(max-width:940px){.grid{grid-template-columns:1fr}aside{grid-row:1;padding:17px}main{margin-top:16px}header div{gap:8px}header span{display:none}nav{margin-bottom:15px}.links{gap:9px}.links a{padding:8px 12px}}
 @media print{header,button,.links,progress{display:none}.grid{display:block}aside{border:0;padding:6px}img{width:60%}details div{display:block}}
+#firstLook{background:#fff;border-block:1px solid #adbdcb;margin:4px 0 24px;padding:16px 18px}
+#firstLook ol{margin:8px 0 0;padding-left:1.4em;line-height:1.7}
+#firstLook li+li{margin-top:5px}
+#firstLook li::marker{color:#135c9d;font-weight:bold}
+#firstLook h2{color:#143e64}
+#firstLook p{margin-top:8px;font-size:14px}
+@media(max-width:600px){#firstLook{padding:12px;font-size:14px}}
 </style></head>
 <body>
-<header><div><strong>ETCH 300</strong><span>3.3.0　/　300 mm 干法刻蚀</span><a href="guide.pdf" target="_blank" rel="noopener">图解手册 ↗</a></div></header>
+<header><div><strong>ETCH 300</strong><span>3.3.0　/　300 mm 干法刻蚀</span><a href="guide.pdf" target="_blank" rel="noopener">原理图解 · 旧版 PDF ↗</a></div></header>
 <main>
 <nav aria-label="实训入口"><div><h1>从第一片晶圆到排除供气异常</h1>
-<p>想看每一步动作，请选「手动开机」并按绿色提示操作。分段入口会在新页面模拟完成前面的步骤，等你点下一步。各入口默认自动调速，传片 1×，抽气 8×。</p></div>
+<p>想看每一步动作，请选「手动开机」，点「控制上电」，再跟着下一步提示操作。分段入口会在新页面模拟完成前面的步骤，等你点下一步。各入口默认自动调速，传片 1×，抽气 8×。</p></div>
 <div class="links"><a href="etch.html" target="_blank" rel="noopener">打开实训台 ↗</a><a href="etch.html#manual" target="_blank" rel="noopener">手动开机 ↗</a><a href="etch.html#pickup" target="_blank" rel="noopener">从取片开始练习 ↗</a><a href="etch.html#close" target="_blank" rel="noopener">从关闭外门开始 ↗</a><a href="guide.pdf#page=10" target="_blank" rel="noopener">查看排障图解</a></div></nav>
+<section id="firstLook">
+<h2>从简历点进来，四个腔已经在运行？</h2>
+<ol>
+<li>点顶部的「暂停」，再点 <b>PM02</b>。顶部「腔室」变成 PM02，就能看 2 号腔正在做哪一步。手机上向下滑可看腔间对比。</li>
+<li>「未派 21 / 25」表示一盒 25 片中有 21 片还在等分配。点「继续」后，观察各腔的工步和片盒里剩下的片数。</li>
+<li>想自己开机，点演示提示里的「从头操作」，或滑到页面底部点右侧「重新开始」。确认清空后回到「未上电」。需要保留记录时先导出。</li>
+<li>点「自动单片」观看全过程，或在「教学模式」点「控制上电」，跟着下一步提示操作。下方清单适合从冷机开始练习。</li>
+</ol>
+<p><a href="etch.html#four" target="_blank" rel="noopener">打开四腔演示 ↗</a>　<a href="etch.html#fault" target="_blank" rel="noopener">从 PM02 报警开始 ↗</a>　<a href="index.html#replay" target="_blank" rel="noopener">看 90 秒操作复演 ↗</a></p>
+</section>
 <div class="grid">
 <section aria-label="参考画面">
 <figure><a href="pm02.png" target="_blank" rel="noopener"><img src="pm02.png" alt="点开大图，查看 PM02 报警时左下角的腔间对比及右侧工单"></a>
 <figcaption>3.0.3 工程模式示例，点击可放大。左下角「稳气」保留各腔同一工步的历史数据。右边上方显示停机后的实时值，两个区域的数字可能不同。</figcaption></figure>
 <div class="tip"><b>先想一想</b>　PM02 的腔压接近目标值，为什么流量报警了？如果 F-01 的回读偏低，怎样用另一种测量来判断进气量？</div>
-<details style="margin-top:12px"><summary>如果按钮没有反应</summary><div>确认已完整解压，打开的是本目录中的 etch.html，顶栏版本为 3.3.0。请用浏览器打开，避免在压缩包或代码预览页中操作。已暂停时先点「继续」。四腔批次运行后，原按钮会变为「并行调度」。刷新前请先导出记录。</div></details>
+<details style="margin-top:12px"><summary>如果按钮没有反应</summary><div>在手机上可把链接放到浏览器里打开。使用离线包时，先完整解压，再打开 docs/etch.html。已暂停时先点「继续」。四腔批次运行后，原按钮会变为「并行调度」。刷新前请先导出记录。</div></details>
 </section>
 <aside>
 <div class="row"><h2>首次试用清单</h2><span id="status" aria-live="polite">0 / 4</span></div>

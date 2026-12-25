@@ -402,7 +402,7 @@ button,select,input{border-radius:3px}
 .engineer #starts .primary:not(:disabled),.engineer #keys button.match{color:var(--ink);background:linear-gradient(white,#ecf1f5);border-color:#afbfce}
 .engineer #starts .primary:disabled,.engineer #keys button.match:disabled{background:#f1f4f6;color:#8497a6;border-color:#d9e0e5}
 .engineer #rails .now{background:#125e85}
-.engineer #cap,.engineer #quick{display:none}
+.engineer #cap{display:none}
 .engineer #viewTag{color:#ddedf6;background:#14354b;border-color:#5da9cf}
 .engineer #viewTag small{color:#86c3e1}
 .engineer #stage{background:#102432}
@@ -433,7 +433,6 @@ body.expanded #left{grid-template-rows:minmax(440px,1fr)}
 }
 @media(max-width:1110px) and (min-width:1021px){
  header .brand,header .tools{gap:4px}
- #quick{display:none}
  #views button{padding-inline:6px}
  #charts button{padding-inline:4px}
 }
@@ -511,7 +510,6 @@ body.expanded #left{grid-template-rows:minmax(440px,1fr)}
  #views button,#follow{font-size:11px}
  .displaytabs button,#schematic,.toolright button{padding-inline:5px}
  #learnParts:before{display:none}
- #quick{display:none}
  #hint{line-height:1.38}
 }
 
@@ -662,6 +660,53 @@ body #pmNav .red{background:#98251f;color:white}
 body #pmNav .red i{background:#ffdd62}
 body #pmNav .here:not(.red) i{background:#69f697}
 @media(max-width:1250px){body #pmNav button{min-width:0}body #lotMini{font-size:11px}}
+
+/* The four-chamber link should explain the running batch without covering the machine. */
+body:not(.fleet) #fourIntro{display:none}
+#fourIntro{background:#fff5db;color:#213446;border-left:5px solid #f0a32d;border-bottom:1px solid #b18d52;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;font:14px/1.5 "Microsoft YaHei",sans-serif}
+#fourIntro b{color:#834006;margin-right:13px;white-space:nowrap}
+#fourIntro div:last-child{display:flex;gap:6px;flex-shrink:0}
+#fourIntro button{background:#fffdf6;color:#253544;border:1px solid #b7aa90;padding:5px 10px;font-size:13px;line-height:18px}
+#fourIntro button:first-child{background:#244c71;color:white;border-color:#153349}
+#fourIntro button:hover{background:#376491;color:white}
+body header .tools button#quick{background:#ffe3a3;border-color:#b3965f;color:#232d38;font-weight:700}
+body header .tools button#quick:hover{background:#ffce67}
+#helpSteps,.helpMore{font-size:15px;color:#243b50;line-height:1.62}
+#helpSteps .helpStatus{background:#e8f2f7;padding:9px 12px;border-left:4px solid #226484;margin:8px 0 12px}
+#helpSteps details,.helpMore{border-top:1px solid #b8c8d2}
+#dialog summary{cursor:pointer;color:#154b7b;font-weight:700;padding:10px 0}
+#helpSteps ol{padding-left:1.7em;margin:0 0 12px}
+#helpSteps li{margin-bottom:7px}
+#helpSteps li::marker{color:#17588c;font-weight:bold}
+#helpSteps details p{margin:0 0 8px}
+.helpReading{display:flex;gap:8px 20px;flex-wrap:wrap;border-top:1px solid #b8c8d2;padding:12px 0}
+.helpReading a{font-weight:bold;text-underline-offset:3px}
+@media(min-width:1021px){
+ body.fleet #fourIntro:not([hidden])~main{height:max(620px,calc(100dvh - 222px))}
+}
+@media(min-width:1021px) and (max-width:1190px){
+ body header .brand,body header .tools{gap:4px}
+ body header .brand button,body header .tools button,body header .brand :is(#proLaunch,#labOpen,#origins){padding-inline:6px;font-size:12px}
+ body header .identity svg{display:none}
+ #fourIntro{font-size:13px}
+}
+@media(max-width:920px){
+ #fourIntro{font-size:13px}
+ #fourIntro b{display:block}
+}
+@media(max-width:660px){
+ #fourIntro{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px}
+ #fourIntro div:last-child{flex-direction:column}
+ #fourIntro button{min-height:33px;padding:4px 8px}
+ body header .tools{flex-wrap:wrap;gap:5px}
+ body header .tools #tm{flex:0 0 auto}
+ body header .tools :is(button,select){padding-inline:5px}
+ #helpSteps,.helpMore{font-size:14px}
+}
+@media(max-width:389px){
+ body header .tools{gap:3px}
+ body header .tools :is(button,select),body header .tools #tm{padding-inline:3px}
+}
 </style></head>
 <body class="teach">
 <header><div class="brand"><div class="identity"><svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 11 18 4 32 11 18 18zM4 17 18 24 32 17M4 23 18 30 32 23"/><path d="M12 11h12"/></svg><div><strong>ETCH 300</strong><small>ICP　 /　SIM 3.3.0</small></div></div>
@@ -671,7 +716,11 @@ body #pmNav .here:not(.red) i{background:#69f697}
 <select id="speed" aria-label="仿真速率" title="自动调速时，机械动作按 1× 播放，抽气等等待阶段自动加速。选择数字可固定倍率。">
  <option value="auto" id="autoRate" selected>自动调速 1×</option>
  <option>1×</option><option>2×</option><option>4×</option><option>8×</option><option>12×</option><option>16×</option><option>32×</option>
-</select><button id="pause" data-ui="pause">暂停</button><button data-ui="guide" id="quick">上手指南</button><button data-ui="full">全屏</button></div></header>
+</select><button id="pause" data-ui="pause">暂停</button><button data-ui="guide" id="quick" aria-haspopup="dialog" aria-controls="dialog">操作指南</button><button data-ui="full">全屏</button></div></header>
+<div id="fourIntro" role="region" aria-label="四腔演示提示" hidden>
+ <div><b>四腔自动演示</b><span>先点 PM02 看 2 号腔正在做什么。顶部可暂停。想自己开机，点「从头操作」或页面右下角「重新开始」。</span></div>
+ <div><button data-ui="startOver">从头操作</button><button data-ui="hideIntro">收起提示</button></div>
+</div>
 <div id="runline" aria-label="设备实时状态">
  <strong>SIM / 离线仿真</strong>
  <span>腔室 <b id="hpm"></b></span>
@@ -4066,6 +4115,7 @@ function openExercise(key) {
     focusPM(0, 'operate');
     fleet.note(null,'演示起点 · 已模拟开批至四腔同时有片');
     $('speed').value = '1×';
+    $('fourIntro').hidden = false;
   } else {
     const m = fleet.mods[1];
     if (!reach(() => m.activeAlarm && !m.hold)) return;
@@ -4115,6 +4165,39 @@ function prepareDebrief(owner, m) {
   if (!q) return null;
   return {owner,m,flow:q.flow.toFixed(2), n:m.windows.filter(w=>w.ok).length,
           pv:m.captured.gas.flow.toFixed(1), v:m.captured.gas.v.toFixed(2)};
+}
+
+// Kept inline so the first steps work even in a standalone copy of etch.html.
+function operatorSteps() {
+  const parallel = fleet ? ' open' : '';
+  const single = fleet ? '' : ' open';
+  return `<div id="helpSteps">
+    <p class="helpStatus">${r.on ? (paused ? '当前已暂停。关闭指南后，点顶部「继续」再运行。' : '阅读时仿真暂时停止，关闭指南后继续运行。') : '当前未上电。关闭指南后，可从下方的「自动单片」开始。'}</p>
+    <details${parallel}><summary>四腔演示怎么操作？</summary>
+      <ol>
+        <li>关闭指南后，点腔室列表里的 <b>PM02</b>，再看顶部「腔室」和「工步」。PM02 是 2 号工艺腔，点腔号只切换观察对象。</li>
+        <li>「未派 21 / 25」表示一盒 25 片，还有 21 片等待分配。「有片腔室 4/4」表示四个腔里都有晶圆。</li>
+        <li>点顶部「暂停」停住画面，点「继续」恢复。只点「停止派片」时，已派出的晶圆会继续加工。</li>
+      </ol>
+    </details>
+    <details${single}><summary>如何从上电开始？</summary>
+      <p>若正在演示，先关闭指南，点「从头操作」或页面最下方右侧的「重新开始」，再确认「清空并重新开始」。需要保留记录时请先导出。</p>
+      <ol>
+        <li>看到「未上电」后，点「自动单片」可以看完整过程。</li>
+        <li>想自己操作，切到「教学模式」，点「控制上电」，再跟着屏幕上的下一步提示走。手机上向下滑动可找到操作区。</li>
+        <li>想看一整盒，冷机时点顶部「四腔并行」，再点「正常批次」。</li>
+      </ol>
+    </details>
+    <details${r.activeAlarm || r.maintenance || r.mode==='check' ? ' open' : ''}><summary>遇到流量报警怎么办？</summary>
+      <ol>
+        <li>点报警腔号，在「腔间对比」选「稳气」，比较流量、阀位和腔压。进入「故障」，确认报警、提交初判，点「隔离与退片」。</li>
+        <li>等异常片退回，进入「维修」，选 F-01 并点「开始测量」。已经在测量时，直接等反算结果，再选择检修项。</li>
+        <li>点「运行验证片」。提示缺片时，等在途晶圆回槽，点「换入下一盒」，再点一次「运行验证片」。</li>
+        <li>确认三个窗口合格、终点确认、晶圆回槽，再点「人工放行」。等新片派入后导出记录。</li>
+      </ol>
+    </details>
+    <div class="helpReading"><a href="start.html" target="_blank" rel="noopener">图文操作指南 ↗</a><a href="guide.pdf" target="_blank" rel="noopener">原理图解 PDF（旧版）↗</a></div>
+  </div>`;
 }
 
 const $=id=>document.getElementById(id),els=sel=>[...document.querySelectorAll(sel)];
@@ -4551,8 +4634,23 @@ document.addEventListener('click',e=>{
  case 'abort':r.fail('E020 · 人工中止');break;
  case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>result(r.deny('浏览器未允许全屏，可按 F11')));break;
  case 'close':$('dialog').close();break;
+ case 'hideIntro':
+   $('fourIntro').hidden=true;
+   $('quick').focus({preventScroll:true});
+   break;
+ case 'startOver':
  case 'reset':modal('重新开始','<p>清空单片、四腔和进阶实验的全部进度与记录，回到未上电状态。需要留档请先导出。</p><button class="primary" data-ui="confirm">清空并重新开始</button>');break;
- case 'confirm':hmi.parts='';hmi.log='all';hmi.display=isEng()?'map':'solid';hmi.follow=!isEng();$('dialog').close();resetDesk();resetPro();r=new Station();fill(r.config);paused=false;cut=mimic=false;model.cut(false);selectView('all',false);pinTime=tracePin=deadline=0;write('unit',units());tab('startup');curve('vac',false);break;
+ case 'confirm':{
+   const fromDemo = !!fleet && location.hash==='#four';
+   $('fourIntro').hidden=true;
+   hmi.parts='';hmi.log='all';hmi.display=isEng()?'map':'solid';hmi.follow=!isEng();$('dialog').close();resetDesk();resetPro();r=new Station();fill(r.config);paused=false;cut=mimic=false;model.cut(false);selectView('all',false);pinTime=tracePin=deadline=0;write('unit',units());tab('startup');curve('vac',false);
+   if(fromDemo){
+     $('speed').value='auto';
+     setMode(false);
+     window.scrollTo(0,0);
+   }
+   break
+ }
  case 'steps':{
  const a=r.config;
  const phases=[
@@ -4565,11 +4663,11 @@ document.addEventListener('click',e=>{
  modal('P300　已生效配方',`<p>中心 / 外圈 ${a.center} / ${a.edge} °C　偏置占空比 ${a.duty}%（按脉冲平均功率计算）</p><p>稳压目标 ${pr(a.press)} ${units()}。各段设定值如下，实际读数随动态响应变化。</p>
  <table><thead><tr><th>阶段</th><th>sccm</th><th>源 / 偏置 W</th><th>结束条件</th></tr></thead><tbody>${phases.map(([name,q,f,b,end],i)=>`<tr class="${r.busy===recipeKeys[i]?'active':''}"><td>${i+1} ${name}</td><td>${q?rnd(q*r.total,1):'N₂ '+rig300.purge}</td><td>${rnd(f*a.source,1)} / ${rnd(b*a.bias,1)}</td><td>${end}</td></tr>`).join('')}</tbody></table><p>主刻气体设定（sccm）<br>${gasNames.map((x,i)=>x+' '+(a.open[i]?a.flows[i]:'关闭')).join('　')}。</p><p>手动模式下，稳压后需单独点击启动配方，吹扫后需手动解除夹持。数值仅供本模型练习。</p>`);break
  }
- case 'guide':modal('ETCH 300　操作说明',`<p><b>两种模式 · 保留同一片晶圆</b><br>教学模式可以跟随晶圆、旋转和剖视。点「部件导览」逐个认识部件。教学模式会随下一条有效指令切换镜头。点「自动跟随」可锁定视角，再点「自由观察」恢复跟随。默认自动调速，顶栏显示当前倍率。黄圈标出在途晶圆，虚拟光点表示气流，转速为慢放示意。左下角显示当前动作与读数，短条跟随行程或所示变量变化。主刻蚀显示模型余量，不代表实际膜厚。工程模式从设备总览进入，读工步和联锁状态，用右侧指令操作。两边使用同一台仿真机，切换不会复位。<br>总览中选腔只查看状态。单片改派请到「片盒」页。LP01 有效，其余前端位置为备用示意。</p><p><b>扩展练习</b>　点「进阶实验」，选择「微漂移」「共用气路」「维护放行」。默认配方逐步运行，三项独立，不会改变主机状态。<br><b>四腔并行</b><br>点左上「四腔并行」。先选「正常批次」看生产，或选故障练习。在「并行调度」点「返回单片」可接着练。切换只暂停另一项练习，刷新会清空两边的进度。点表格里的腔号可查看该腔报警。稳气和主刻各取同阶段快照。流量和阀位比设定与模型基线。悬停查看对照值和可用的上次完片读数。实时页仅巡检。检修时其余腔继续生产，验证片合格后点人工放行。仅停派片会让在途片走完。<br>下列单片练习在重新开始后可用。</p><p><b>01　先看一片</b><br>按「自动单片」即可从冷机启动。默认自动调速。取片、对准、传片、开关门阀和顶针动作按 1× 播放，抽气加快到 8×，回压、稳气和主刻蚀用 4×。四腔共用同一时钟，优先照顾较慢的工步。点顶栏倍率可改用固定速度，再选「自动调速」即可恢复。固定速度下上电自检最高 2×。蓝色进度条标出当前环节。点击工艺腔看剖面，点管路图查看四路供气。暂停可定格读数，完片后可回看波形。</p><p><b>片盒与轮转</b><br>「片盒」页按槽位选片、选锁室及腔体。自动单片沿当前路径，三片轮转会跳过隔离腔。绿色已完成，橙色待判，紫色验证片。点击批次记录看回槽路径。</p>
- <p><b>02　动手操作</b><br>「上电」后按绿色下一步，或在工艺页选对应指令。错误顺序会记录联锁拒绝。启动配方后自动执行到吹扫结束。配方修改需按「写入设定」。</p>
+ case 'guide':modal('操作指南',operatorSteps()+`<details class="helpMore"><summary>更多功能与进阶练习</summary><p><b>两种模式 · 保留同一片晶圆</b><br>教学模式可以跟随晶圆、旋转和剖视。点「部件导览」逐个认识部件。教学模式会随下一条有效指令切换镜头。点「自动跟随」可锁定视角，再点「自由观察」恢复跟随。默认自动调速，顶栏显示当前倍率。黄圈标出在途晶圆，虚拟光点表示气流，转速为慢放示意。左下角显示当前动作与读数，短条跟随行程或所示变量变化。主刻蚀显示模型余量，不代表实际膜厚。工程模式从设备总览进入，读工步和联锁状态，用右侧指令操作。两边使用同一台仿真机，切换不会复位。<br>总览中选腔只查看状态。单片改派请到「片盒」页。LP01 有效，其余前端位置为备用示意。</p><p><b>扩展练习</b>　点「进阶实验」，选择「微漂移」「共用气路」「维护放行」。默认配方逐步运行，三项独立，不会改变主机状态。<br><b>四腔并行</b><br>点左上「四腔并行」。先选「正常批次」看生产，或选故障练习。在「并行调度」点「返回单片」可接着练。切换只暂停另一项练习，刷新会清空两边的进度。点表格里的腔号可查看该腔报警。稳气和主刻各取同阶段快照。流量和阀位比设定与模型基线。悬停查看对照值和可用的上次完片读数。实时页仅巡检。检修时其余腔继续生产，验证片合格后点人工放行。仅停派片会让在途片走完。<br>下列单片练习在重新开始后可用。</p><p><b>01　先看一片</b><br>按「自动单片」即可从冷机启动。默认自动调速。取片、对准、传片、开关门阀和顶针动作按 1× 播放，抽气加快到 8×，回压、稳气和主刻蚀用 4×。四腔共用同一时钟，优先照顾较慢的工步。点顶栏倍率可改用固定速度，再选「自动调速」即可恢复。固定速度下上电自检最高 2×。蓝色进度条标出当前环节。点击工艺腔看剖面，点管路图查看四路供气。暂停可定格读数，完片后可回看波形。</p><p><b>片盒与轮转</b><br>「片盒」页按槽位选片、选锁室及腔体。自动单片沿当前路径，三片轮转会跳过隔离腔。绿色已完成，橙色待判，紫色验证片。点击批次记录看回槽路径。</p>
+ <p><b>02　动手操作</b><br>在教学模式点「控制上电」，再按下一步提示操作，或在工艺页选对应指令。错误顺序会记录联锁拒绝。启动配方后自动执行到吹扫结束。配方修改需按「写入设定」。</p>
  <p><b>03　独立排查</b><br>下一片开始前打开故障页，按「随机盲测工单」。比较报警前的设定、反馈和阀位基线。确认后先提交初判，再隔离退片并查看维修页。想做部件级练习，请从冷机点「进阶实验」再点「开始部件盲测」。例检在手动抽气结束、未开门时进入。</p>
  <p><b>04　复核维修</b><br>F101 先测 F-01，P203 先测空腔，选择一项检修，再运行验证片。误修会复现报警。三段窗口合格、达到终点并退片才放行。每多一次检修扣 20 分。</p>
- <p>上方可换压力单位。趋势每秒采样，导出压力统一用 Pa，背氦用 Torr。面板与波形均为模拟值。此教学机无实体连接，禁止用作真实设备规程。</p>`);break
+ <p>上方可换压力单位。趋势每秒采样，导出压力统一用 Pa，背氦用 Torr。面板与波形均为模拟值。此教学机无实体连接，禁止用作真实设备规程。</p></details>`);break
  }
  refresh()
 });
@@ -4578,7 +4676,7 @@ function frame(now){
  const delta=clamp((now-last)/1000,0,.32);last=now;
  // Present the first pose before advancing the clock, even on a busy GPU.
  if(showingStart)showingStart=false;
- else if(r.on&&!paused){
+ else if(r.on&&!paused&&!($('dialog').open&&$('helpSteps'))){
    const choice=$('speed').value;
    debt=advancePlayback(delta,debt,r,fleet,choice);
    if(prev!==r.busy||speed!==playbackRate(r,fleet,choice)||now-lastPaint>95||!r.on){lastPaint=now;refresh()}else if(!mimic&&hmi.display==='solid')model.update(r,debt,speed,!isEng()&&!hmi.parts)
