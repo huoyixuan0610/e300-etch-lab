@@ -1,7 +1,7 @@
 // Offline workbench. No network, no persistence and no connection to equipment.
 const quizItems=[
- ['腔压保持在 20 mTorr，腔里还有气体流动吗？',['肯定没有','进气和排气可同时进行','只有排气'],1,'压力稳定只说明气体收支接近平衡。看第 6 页的气路箭头。'],
- ['设定 150，回读 150，阀位比原来小。能判定少供吗？',['不能，先看设定有没有改','能，只要阀位下降','能，原来设定是 180'],0,'第 7 页改的是配方。应比较当时的设定与反馈。'],
+ ['腔压保持在 20 mTorr，腔里还有气体流动吗？',['肯定没有','进气和排气可同时进行','只有排气'],1,'压力稳定只说明气体收支接近平衡。看教学指导书第 11 页的对照读数。'],
+ ['设定 150，回读 150，阀位比原来小。能判定少供吗？',['不能，先看设定有没有改','能，只要阀位下降','能，原来设定是 180'],0,'先对照教学指导书第 11 页的调参练习。应比较当时的设定与反馈。'],
  ['四个腔都显示 126 sccm，设定均为 180。下一步看什么？',['挑一个腔当标准','读数一致就放行','核对设定、历史记录与共用条件'],2,'四个数可以一起偏低。横向对照能漏掉共同偏移。'],
  ['同一高档设定 180，回读 126。校核容积后压升反算 180，优先核对哪里？',['回读通道','过滤支路','直接调高流量'],0,'在单故障假设下，独立压升支持实际流量达标。'],
  ['验证片三个窗口都合格，尚未确认终点。现在能放行吗？',['可以，平均值已达标','等终点和回片，四腔模式再人工放行','清空记录就可以'],1,'本模型还要求有效终点与回片。实片质量不在仿真验收内。']
@@ -15,7 +15,7 @@ function labView(section){
    const cold=!fleet&&!r.on&&!r.trip&&!r.fault&&r.mode==='work'&&r.utilitiesOK&&!r.resumeFault;
    body=`<div class="pathRow"><b>01</b><div><strong>压力正常，进气就正常吗？</strong><p>从四腔并行观察 F-01 和排气阀。可选相邻两腔或四腔一起少供。稳气表和主刻表分开看。</p></div><button data-lab="many">四腔并行</button></div>
    <div class="pathRow"><b>02</b><div><strong>相同报警，四种部件原因</strong><p>单片自动开机。F101 后先在故障页确认并初判，再隔离退片。到维修页校核容积，做两档测试，再选部件。误修会被复测拦住。</p></div><button data-lab="hide" class="primary" ${cold&&r.config.open[0]&&r.config.flows[0]===180?'':'disabled'}>开始部件盲测</button></div>
-   <div class="pathRow"><b>03</b><div><strong>把你的证据讲给别人听</strong><p>看完六课后做一次自测。五题全部选完再看解析，盲测和自测都可以导出本次记录。</p></div><button data-lab="quiz">开始自测</button></div>
+   <div class="pathRow"><b>03</b><div><strong>把你的证据讲给别人听</strong><p>学完新手教学后做一次自测。五题全部选完再看解析，盲测和自测都可以导出本次记录。</p></div><button data-lab="quiz">开始自测</button></div>
    <div class="labNotice"><b>独立实验</b>　上方选「微漂移」「共用气路」或「维护放行」。三项各用独立模拟批次，切换标签保留进度。<br>${cold?'部件盲测要求第一路启用，设定 180 sccm。可用默认配方。':'部件盲测须从单片冷机开始。保留当前进度请关闭本窗口。另开一个网页可并排实验。'}<br>本页对照实验独立运行。页面刷新会清除当前记录。仅限离线教学。</div>`
  }
  if(section==='power'){
@@ -36,7 +36,7 @@ function labView(section){
    quizItems.map(([title,choices,ok,why],i)=>`<fieldset><legend>${i+1}　${title}</legend>${choices.map((op,k)=>`<label><input type="radio" name="q${i}" data-question="${i}" value="${k}" ${quizDone?'disabled':''} ${quizAnswers[i]===k?'checked':''}>${op}</label>`).join('')}${quizDone?`<p class="labNotice">${quizAnswers[i]===ok?'正确':'再想一想'} · ${choices[ok]}。${why}</p>`:''}</fieldset>`).join('')+
    (quizDone?'<button data-lab="saveQuiz">导出答题记录</button> <button data-lab="repeat">重新答题</button>':`<button class="primary" id="gradeBtn" data-lab="grade" ${count<5?'disabled':''}>提交答案　${count} / 5</button>`);
  }
- modal('进阶实验　/　ETCH 300 3.3.0',`<section class="lab"><div class="labNav">${menu}</div>${body}</section>`);
+ modal('进阶实验　/　ETCH 300 3.4.0',`<section class="lab"><div class="labNav">${menu}</div>${body}</section>`);
  if(section==='vol')labVolume(100)
 }
 function labVolume(n){
@@ -57,7 +57,7 @@ document.addEventListener('change',e=>{
 function labFile(name,lines){
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
- link.download='ETCH300_3.3.0_'+name+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ link.download='ETCH300_3.4.0_'+name+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 function labAction(d){
  const k=d.lab;
@@ -65,7 +65,7 @@ function labAction(d){
  if(k==='size')labVolume(+d.n);
  if(k==='grade'&&quizAnswers.filter(Number.isInteger).length===5){quizDone=true;labView('quiz')}
  if(k==='repeat'){quizAnswers=[];quizDone=false;labView('quiz')}
- if(k==='saveQuiz'&&quizDone)labFile('五题自测',['ETCH 300 3.3.0　离线教学自测　'+new Date().toLocaleString(),...quizItems.map(([q,c,i,why],j)=>[j+1,q,'本次选择 '+c[quizAnswers[j]],'参考 '+c[i],why].join('　'))]);
+ if(k==='saveQuiz'&&quizDone)labFile('五题自测',['ETCH 300 3.4.0　离线教学自测　'+new Date().toLocaleString(),...quizItems.map(([q,c,i,why],j)=>[j+1,q,'本次选择 '+c[quizAnswers[j]],'参考 '+c[i],why].join('　'))]);
  if(k==='many')teamMenu();
  if(k==='hide'){
    const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -86,7 +86,7 @@ function lineEvidence(q){
  return q?[q.sp,plain(q.pv,2),plain(q.nominal,2),plain(q.flow,2),plain(q.inlet,1),plain(q.loss,1)].join(' / '):'待测'
 }
 function exportTicket(a){
- const rows=['ETCH 300 3.3.0　模拟工单　'+new Date().toLocaleString(),'初判 '+(defects[a.firstGuess]?.[0]||'未提交'),'设定 / 回读 / 80 L 估算 / 校核后估算（sccm） / 入口指数 / 过滤压差指数'];
+ const rows=['ETCH 300 3.4.0　模拟工单　'+new Date().toLocaleString(),'初判 '+(defects[a.firstGuess]?.[0]||'未提交'),'设定 / 回读 / 80 L 估算 / 校核后估算（sccm） / 入口指数 / 过滤压差指数'];
  for(const [i,x] of a.history.entries())rows.push('第 '+(i+1)+' 次 · 估容 '+plain(x.volume,2)+' L',lineEvidence(x.low),lineEvidence(x.high),componentNames[x.k],'复测 '+lineEvidence(x.after),x.after?x.ok?'高档通过':'高档未通过':'尚未复测');
  if(!a.complete)rows.push('本轮低档 '+lineEvidence(a.current[90]),'本轮高档 '+lineEvidence(a.current[180]));
  if(a.complete)rows.push('模拟工单对应措施 '+componentNames[a.cause],'练习成绩 '+r.scored.score,'主刻终点 '+r.epdSeconds+' s　已回片');

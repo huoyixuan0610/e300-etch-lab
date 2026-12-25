@@ -117,7 +117,7 @@ function qual21(o){
 }
 function deskHTML(id){return ({drift:drift21,line:line21,qual:qual21})[id](bench[id])}
 function deskReport(id,o){
- const lines=['ETCH 300 3.3.0　离线教学实验　'+new Date().toLocaleString(),'所有结果为模拟数据。'];
+ const lines=['ETCH 300 3.4.0　离线教学实验　'+new Date().toLocaleString(),'所有结果为模拟数据。'];
  if(id==='drift'){
    lines.push('F-01 180 sccm　种子 '+o.seed+'　噪声 '+o.noise+'×　设定幅度 '+o.pct+'%　形成时间 '+o.secs+' s',
    o.run.alarm?o.run.alarm+' 首报 +'+dnum(o.run.delay)+' s':'未报警');

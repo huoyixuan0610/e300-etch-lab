@@ -103,7 +103,7 @@ function proExport(){
   if(m.mode==='check')m.windows.forEach((q,i)=>lines.push(['验证中',m.t,m.label,m.slot+1,'窗口 '+(i+1)+(q.ok?' 合格':' 失败'),q.p,q.flow,q.v,'','','','',m.lot]));
  }
  const csv=[h,...lines].map(v=>h.map((_,i)=>'"'+String(v[i]??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='ETCH300_3.3.0_L'+fleet.lot+'_'+Math.floor(fleet.t)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='ETCH300_3.4.0_L'+fleet.lot+'_'+Math.floor(fleet.t)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 function handlePro(d,btn){
  if(d.lab)return labAction(d);

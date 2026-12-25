@@ -35,13 +35,28 @@ details div{margin-top:4px;background:#edf5fa;padding:8px 12px;border-left:3px s
 #firstLook h2{color:#143e64}
 #firstLook p{margin-top:8px;font-size:14px}
 @media(max-width:600px){#firstLook{padding:12px;font-size:14px}}
-</style></head>
+#lesson{border-left:5px solid #d4942e;background:#fff;margin:0 0 22px;padding:15px 20px}#lesson h2{margin:0 0 6px}#lesson .begin{display:inline-block;background:#ffcd70;padding:9px 18px;color:#173547;font-weight:700;text-decoration:none;margin:14px 0 8px;border-radius:4px}</style></head>
 <body>
-<header><div><strong>ETCH 300</strong><span>3.3.0　/　300 mm 干法刻蚀</span><a href="guide.pdf" target="_blank" rel="noopener">原理图解 · 旧版 PDF ↗</a></div></header>
+<header><div><strong>ETCH 300</strong><span>3.4.0　/　300 mm 干法刻蚀</span><a href="guide.pdf" target="_blank" rel="noopener">教学指导书 · 24 页 PDF ↗</a></div></header>
 <main>
+<section id="lesson">
+<h2>没用过刻蚀机，先从哪里开始？</h2>
+<p>先看晶圆上的薄膜，点一次「看看刻蚀后的变化」。找到变薄的地方，再跟着黄色按钮走。每一步都可以停下来想想为什么。</p>
+<a class="begin" href="etch.html#learn" target="_blank" rel="noopener">打开新手教学　→</a>
+<details><summary>八节课怎么练？</summary><div>
+<ol><li><b>认识刻蚀</b>　对照开口和凹槽，找出哪部分薄膜被保留下来。</li>
+<li><b>认清部件</b>　点部件名称或模型。设备无法显示三维画面时，可以点平面图。</li>
+<li><b>跟着晶圆走</b>　对照进片和回片，想想为什么同一间装载锁先抽气、后回压。</li>
+<li><b>亲手跑一片</b>　看完提示点黄色按钮。等当前动作完成，再读下一步。配方自动段可以停下来看。</li>
+<li><b>调参数</b>　每轮改一个数。比较同一时刻的排气阀开度和剩余膜量。</li>
+<li><b>查流量报警</b>　先选初判，退片后复测，比较反算更接近 126 还是 180。</li>
+<li><b>验证与放行</b>　从第六课接着做。三段合格、终点确认、验证片回槽后再放行。看见新片号后可换另一单重练。</li>
+<li><b>随堂自测</b>　每次选一个答案，读解释再继续。可以重答。</li></ol>
+<p>手机上左右滑动顶部课名选课，往下滑看操作。切到另一课会从该课开头练起。返回实训台会接着跑之前的批次。刷新会清空进度。要导出工单，请到下面的四腔实训台另做一遍。</p>
+</div></details></section>
 <nav aria-label="实训入口"><div><h1>从第一片晶圆到排除供气异常</h1>
 <p>想看每一步动作，请选「手动开机」，点「控制上电」，再跟着下一步提示操作。分段入口会在新页面模拟完成前面的步骤，等你点下一步。各入口默认自动调速，传片 1×，抽气 8×。</p></div>
-<div class="links"><a href="etch.html" target="_blank" rel="noopener">打开实训台 ↗</a><a href="etch.html#manual" target="_blank" rel="noopener">手动开机 ↗</a><a href="etch.html#pickup" target="_blank" rel="noopener">从取片开始练习 ↗</a><a href="etch.html#close" target="_blank" rel="noopener">从关闭外门开始 ↗</a><a href="guide.pdf#page=10" target="_blank" rel="noopener">查看排障图解</a></div></nav>
+<div class="links"><a href="etch.html" target="_blank" rel="noopener">打开实训台 ↗</a><a href="etch.html#manual" target="_blank" rel="noopener">手动开机 ↗</a><a href="etch.html#pickup" target="_blank" rel="noopener">从取片开始练习 ↗</a><a href="etch.html#close" target="_blank" rel="noopener">从关闭外门开始 ↗</a><a href="guide.pdf#page=14" target="_blank" rel="noopener">查看排障图解</a></div></nav>
 <section id="firstLook">
 <h2>从简历点进来，四个腔已经在运行？</h2>
 <ol>
@@ -78,7 +93,7 @@ details div{margin-top:4px;background:#edf5fa;padding:8px 12px;border-left:3px s
 <div class="row save"><span class="muted">勾选和笔记仅在本页保留</span><button type="button" id="save">保存试用笔记 .txt</button></div>
 </aside></div></main>
 <p>两张工单都做完了，可以打开<a href="report.html" target="_blank" rel="noopener">我的排查记录</a>，对照压升结果和六个验证窗口。<a href="index.html#replay">看换盒和放行的复演</a>。</p>
-<footer>图解手册沿用 2.1 版，按钮位置及模式以 3.3.0 界面为准。仅供教学模拟。勾选进度由本人确认，不读取实训台数据。笔记与仿真日志需分别保存，关闭或刷新页面前请先导出。</footer>
+<footer>仅供教学模拟。勾选进度由本人确认，不读取实训台数据。笔记与仿真日志需分别保存，关闭或刷新页面前请先导出。</footer>
 <script>
 const boxes=[...document.querySelectorAll('input')];
 function update(){
@@ -88,8 +103,8 @@ function update(){
 }
 boxes.forEach(x=>x.addEventListener('change',update));update();
 document.getElementById('save').onclick=()=>{
- const lines=['ETCH 300 3.3.0 · 个人试用笔记（手动记录）','',...boxes.map(x=>(x.checked?'[x] ':'[ ] ')+x.parentElement.textContent.trim()),'',document.getElementById('memo').value];
+ const lines=['ETCH 300 3.4.0 · 个人试用笔记（手动记录）','',...boxes.map(x=>(x.checked?'[x] ':'[ ] ')+x.parentElement.textContent.trim()),'',document.getElementById('memo').value];
  const url=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
- const a=document.createElement('a');a.href=url;a.download='ETCH300-3.3.0-notes.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ const a=document.createElement('a');a.href=url;a.download='ETCH300-3.4.0-notes.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 </script></body></html>

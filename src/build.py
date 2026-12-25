@@ -6,6 +6,7 @@ SRC = Path(__file__).resolve().parent
 VENDOR = SRC.parent / "vendor"
 OUT = SRC.parent / "docs" / "etch.html"
 PARTS = {
+    "LESSONSTYLE": SRC / "novice.css",
     "HMI": SRC / "hmi.css",
     "STRIP": SRC / "strip.js",
     "CSS": SRC / "style.css",
@@ -16,7 +17,7 @@ PARTS = {
     "VENDOR": VENDOR / "three.r160.min.js",
     **{name.upper(): SRC / f"{name}.js"
        for name in ("engine", "fleet", "playback", "training", "desk", "pro",
-                    "sources", "kinematics", "machine", "lab", "exercise", "ui")},
+                    "sources", "kinematics", "machine", "lab", "exercise", "ui", "novice")},
 }
 
 

@@ -1,6 +1,18 @@
 # ETCH 300 · 四腔干法刻蚀仿真
 
-**[打开实训台](https://huoyixuan0610.github.io/e300-etch-lab/)**　·　[看 90 秒排障复演](https://huoyixuan0610.github.io/e300-etch-lab/#replay)　·　[读实验报告](https://huoyixuan0610.github.io/e300-etch-lab/report.html)　·　[下载完整离线包](https://github.com/huoyixuan0610/e300-etch-lab/releases/tag/v3.3.0)
+**[新手教学](https://huoyixuan0610.github.io/e300-etch-lab/etch.html#learn)**　·　[教学指导书 PDF](docs/guide.pdf)　·　**[打开实训台](https://huoyixuan0610.github.io/e300-etch-lab/)**　·　[看 90 秒排障复演](https://huoyixuan0610.github.io/e300-etch-lab/#replay)　·　[读实验报告](https://huoyixuan0610.github.io/e300-etch-lab/report.html)　·　[下载完整离线包](https://github.com/huoyixuan0610/e300-etch-lab/releases/download/v3.4.0/ETCH300-v3.4.0.zip)
+
+## 第一次接触刻蚀机，可以先跑一片
+
+点[新手教学](https://huoyixuan0610.github.io/e300-etch-lab/etch.html#learn)，先看薄膜上哪一块被刻掉了。再点片盒、装载锁和机械臂，跟着第一片晶圆进腔、加工、回到原槽。到第 4 课，自己从「控制上电」开始，一步步做完。我把配方自动执行的几段也停下来，方便看清每一步的变化。
+
+第 5 课可以单独改流量、压力或功率。第 6、7 课用两张模拟工单练排查和放行。做完第一单，点「换另一种故障再练」。最后有五道题，答错可以看原因再答。
+
+- 从四腔演示进来，点「新手教学」或「操作指南」里的同名按钮。学习时原批次暂停。返回后恢复原状态。刷新会清空练习。
+- 手机上可以左右滑动课名，向下滑看操作。不能显示三维模型时会切换成可点选的平面图。
+- 离线使用时请完整解压 ZIP，用浏览器打开 `docs/index.html`，选「第一次接触？跟着做一遍」。指导书在 `docs/guide.pdf`。新手练习单独运行，想导出自己的数据，可以回到实训台按[操作指南](docs/start.html)再做一次。
+
+## 两次排查
 
 **流量设了 180，表上只显示 126，气体真的少了吗？**
 
@@ -49,7 +61,7 @@
 
 - [40 L 单腔对照实验](evidence/README.md)覆盖抽气超时、排气阀卡滞和轻微供气不足。调用 `python evidence/check.py` 可重新计算 7 条逐秒轨迹及 1,400 条配对回放记录。供气少 2% 时，调低累积和法（CUSUM）的参考值后，100 次中检出 14 次变为 67 次。另 100 次正常回放中，误报由 0 次增至 1 次。
 - 网页端用 80 L 教学模型演示四个工艺腔和两道装载锁，配方、测量方法和试验条件与上述 Python 实验分开。数据不能外推到真实产线。
-- [测试与构建](tests/README.md)包含仿真内核、浏览器交互、四腔调度和验证片的检查方法。41 秒视频为 3.1 版实录，经剪辑跳过启动与等待。图解手册为 2.1 版，按钮位置以现有界面为准。
+- [测试与构建](tests/README.md)包含仿真内核、浏览器交互、四腔调度和验证片的检查方法。41 秒视频为 3.1 版实录，经剪辑跳过启动与等待。[24 页教学指导书](docs/guide.pdf)对应 3.4.0 版。
 
 ## 第一次上手
 

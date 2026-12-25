@@ -2,7 +2,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iIzEwMjczNyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y5ZmFmNSIgc3Ryb2tlLXdpZHRoPSIyLjUiPjxjaXJjbGUgY3g9IjkiIGN5PSI5IiByPSI0Ii8+PGNpcmNsZSBjeD0iMjMiIGN5PSI5IiByPSI0Ii8+PGNpcmNsZSBjeD0iOSIgY3k9IjIzIiByPSI0Ii8+PC9nPjxjaXJjbGUgY3g9IjIzIiBjeT0iMjMiIHI9IjUiIGZpbGw9IiNmNTg4M2YiLz48L3N2Zz4=">
-<title>ETCH 300 · v3.3.0 · 十二寸干法刻蚀实训</title><style>*{box-sizing:border-box}
+<title>ETCH 300 · v3.4.0 · 十二寸干法刻蚀实训</title><style>*{box-sizing:border-box}
 :root{--ink:#152f47;--muted:#546d80;--line:#c5d1da;--lite:#edf3f7;--blue:#1355aa;--navy:#112b44;--green:#087558;--red:#b12524;font:14px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#d7e0e7;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 body{margin:0;min-width:340px}
@@ -707,9 +707,14 @@ body header .tools button#quick:hover{background:#ffce67}
  body header .tools{gap:3px}
  body header .tools :is(button,select),body header .tools #tm{padding-inline:3px}
 }
+
+#novice {position:fixed;inset:0;width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;border-radius:0;overflow:auto;background:#e7edf1;color:#122e40;overscroll-behavior:contain}
+body:has(#novice[open]){overflow:hidden}
+#fourIntro [data-course], #helpSteps [data-course]{background:#ffcc68;color:#122e40;border:1px solid #986221;font-weight:700}
+#helpSteps [data-course]{padding:9px 14px;margin:5px 0}
 </style></head>
 <body class="teach">
-<header><div class="brand"><div class="identity"><svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 11 18 4 32 11 18 18zM4 17 18 24 32 17M4 23 18 30 32 23"/><path d="M12 11h12"/></svg><div><strong>ETCH 300</strong><small>ICP　 /　SIM 3.3.0</small></div></div>
+<header><div class="brand"><div class="identity"><svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 11 18 4 32 11 18 18zM4 17 18 24 32 17M4 23 18 30 32 23"/><path d="M12 11h12"/></svg><div><strong>ETCH 300</strong><small>ICP　 /　SIM 3.4.0</small></div></div>
 <div class="modes" role="group" aria-label="工作模式"><button id="teachMode" data-hmi="teach" aria-pressed="true">教学模式</button><button id="engMode" data-hmi="eng" aria-pressed="false">工程模式</button></div>
 <button id="proLaunch" data-pro="launch">四腔并行</button><button id="labOpen" data-lab="home">进阶实验</button><button data-ui="reference" id="origins">参数依据</button></div>
 <div class="tools"><b id="tm">00:00:00</b><button id="unit" data-ui="unit">mTorr</button>
@@ -719,7 +724,7 @@ body header .tools button#quick:hover{background:#ffce67}
 </select><button id="pause" data-ui="pause">暂停</button><button data-ui="guide" id="quick" aria-haspopup="dialog" aria-controls="dialog">操作指南</button><button data-ui="full">全屏</button></div></header>
 <div id="fourIntro" role="region" aria-label="四腔演示提示" hidden>
  <div><b>四腔自动演示</b><span>先点 PM02 看 2 号腔正在做什么。顶部可暂停。想自己开机，点「从头操作」或页面右下角「重新开始」。</span></div>
- <div><button data-ui="startOver">从头操作</button><button data-ui="hideIntro">收起提示</button></div>
+ <div><button data-course>新手教学</button><button data-ui="startOver">从头操作</button><button data-ui="hideIntro">收起提示</button></div>
 </div>
 <div id="runline" aria-label="设备实时状态">
  <strong>SIM / 离线仿真</strong>
@@ -814,6 +819,87 @@ body header .tools button#quick:hover{background:#ffce67}
 </main>
 <footer><span id="foot">300 mm　/　离线教学模型　·　无实机标定　/　禁止用于真实设备操作</span><button data-ui="reset">重新开始</button></footer>
 <dialog id="dialog"><div class="line"><h2 id="title"></h2><button data-ui="close">关闭</button></div><div id="body"></div></dialog>
+<template id="courseStyle"><style>:host{display:block;color:#132f41;background:#e8eff2;min-height:100%;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;text-align:left;letter-spacing:normal;font-weight:400}
+*{box-sizing:border-box}
+[hidden],:empty:is(#watch,#reply,#meters,#foot){display:none!important}
+button,input,a{font:inherit;touch-action:manipulation}
+button{cursor:pointer;border:1px solid #9eb3c1;background:#fff;color:#163950;padding:10px 15px;font-weight:650;border-radius:4px;line-height:1.45}
+button:hover:not(:disabled){border-color:#177891;box-shadow:inset 0 0 0 1px #177891}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0990ac;outline-offset:2px}
+button:disabled{cursor:wait}
+a{color:#005c7a}
+.mast,.mast div,footer,.strip,.legend,.parts,.trail,#foot{display:flex;align-items:center}
+.mast{height:64px;background:#102b3e;color:white;justify-content:space-between;padding:0 max(4%,(100% - 1270px)/2);border-bottom:3px solid #38869c}
+.mast div{gap:20px}.mast strong{font:700 21px Consolas,monospace;letter-spacing:1.5px}
+.mast span{border-left:1px solid #587485;padding-left:20px;font-weight:600;color:#c6e1ed}
+.mast button{background:#193b51;color:white;border-color:#617e8e;font-size:14px}
+main{width:min(92%,1270px);margin:auto;padding:26px 0}
+nav{position:relative;display:flex;overflow:auto;border-bottom:1px solid #a8bcc7;background:#f6f9fb;margin-bottom:22px;scrollbar-width:thin}
+nav button{flex:1 0 auto;border:0;border-bottom:4px solid transparent;border-radius:0;padding:14px 10px 11px;background:transparent;font-size:15px}
+nav small{margin-right:8px;font:700 14px Consolas,monospace;color:#57788b}
+nav [aria-current]{background:#13465d;color:white;border-bottom-color:#ffbf56}
+nav [aria-current] small{color:#ffce77}
+section{display:grid;grid-template-columns:1.42fr 1fr;align-items:stretch;box-shadow:0 6px 16px #1237;background:white;border-radius:6px;overflow:hidden}
+article{min-width:0;display:flex;flex-direction:column;background:#102a3c;color:#eef7ff}
+.strip{padding:12px 20px;background:#1d4055;font-weight:600;font-size:15px;gap:10px}
+.strip i{width:8px;height:8px;background:#66dbc8;border-radius:50%}
+.strip small{margin-left:auto;color:#bfd8e4;font-weight:400}
+#graph:not(:empty){margin-block:auto}
+#graph svg,#rig svg{display:block;width:100%;max-height:51vh;fill:white;font:18px "Microsoft YaHei",sans-serif}
+#rig{flex:auto;min-height:355px;position:relative;background:radial-gradient(ellipse at 45% 54%,#557687,#102a3c 89%);overflow:hidden;touch-action:none}
+#rig canvas,#rig svg{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none}
+[data-part]{cursor:pointer}
+.legend,.trail,.parts{justify-content:center;gap:9px;padding:18px 12px;border-top:1px solid #43637a;color:#cee3ee}
+.legend i{width:20px;height:12px;background:#f3bd56}.legend i+i{background:#65b6e2;margin-left:20px}
+.trail{gap:0;font-size:14px}.trail span+span:before{content:"›";color:#7798ad;margin:0 9px}.trail .here{font-weight:bold;color:#ffd387}
+.parts{flex-wrap:wrap;gap:6px}
+.parts button{background:#193a50;border:1px solid #67869b;color:white;font-size:14px;padding:8px 10px}
+.parts .chosen{background:#ffce77;color:#0b2639}
+.meterline{height:5px;background:#345469}.meterline i{display:block;height:100%;background:#ffcc68}
+.meters{display:flex;background:#18384c}.meters div{flex:1;padding:14px 8px;text-align:center;border-right:1px solid #38576c}
+.meters div:last-child{border:none}.meters small,.meters b{display:block}.meters small{color:#c5dfe9}.meters b{color:#fff;font-size:17px}
+.sheet{padding:20px 7%;font-size:15px}
+h2{font-size:19px;margin:0 0 16px;color:#bedfea}
+table{border-collapse:collapse;width:100%;color:#f2fafd;font-size:16px}
+td,th{padding:12px 8px;border-bottom:1px solid #416179;text-align:right;font-variant-numeric:tabular-nums}
+td:first-child,th:first-child{text-align:left}
+th{color:#bdd0db;font-size:14px;background:#1d4055}td:last-child,.score span{color:#ffda8a;font-weight:700}
+.sheet small,.sheet p{color:#cadfea}.stamp{padding:10px 14px;border-left:3px solid #56d4c0;background:#1a4656;color:#a0f6df}
+.bars{margin:16px 0 8px}.bars div{display:flex;align-items:center;gap:14px}.bars i{height:10px;background:#70aed0}.bars div+div i{background:#efbb65}
+.score p{border-bottom:1px solid #42657a;padding:8px 0;font-size:17px}
+.score b{font:16px Consolas,monospace;color:#86afc5;margin-right:18px}.score span{float:right}
+aside{min-width:0;padding:clamp(25px,3.1vw,50px);min-height:475px;display:flex;flex-direction:column;gap:16px;line-height:1.75}
+#mark{color:#086577;font-weight:700;font-size:14px}
+h1{margin:0;font-size:clamp(23px,2.1vw,31px);line-height:1.35;outline:none}
+#watch{background:#edf5f7;border-left:4px solid #257890;padding:12px 16px}
+#reply{font-size:15px;font-weight:600;color:#056753}#reply.wrong,.bad{color:#ae380f}
+#actions{display:grid;gap:9px;margin-top:auto}
+#actions button{min-height:46px}
+#actions .primary{background:#ffca64;border:1px solid #d49127;color:#132d3e;font-size:18px;font-weight:700}
+#actions .primary:hover{background:#ffd88b}
+.knob>div{display:flex;gap:10px;margin:8px 0}.knob input{min-width:0;flex:auto;accent-color:#066b85}
+#foot{justify-content:space-between}#foot button{background:none;border:0;color:#466679;font-size:14px;padding:5px}
+footer{margin-top:22px;font-size:13px;gap:10px;justify-content:space-between;color:#456579}footer a{white-space:nowrap}
+@media(max-width:990px){section{grid-template-columns:1.1fr 1fr}main{width:96%}aside{padding:22px}nav button{font-size:14px}}
+@media(max-width:760px){
+ .mast{height:48px;padding:0 12px}.mast div{gap:9px}.mast strong{font-size:16px}.mast span{font-size:14px;padding-left:9px}.mast button{font-size:13px;padding:6px 9px}
+ main{padding:0;width:100%}nav{margin:0;scrollbar-width:none}nav button{font-size:13px;padding:11px 9px 8px}nav small{font-size:13px;margin-right:4px}
+ section{display:block;border-radius:0;box-shadow:none}.strip{font-size:13px;padding:6px 13px}
+ #graph svg{max-height:clamp(164px,24vh,258px);font-size:21px}
+ #rig{min-height:0;height:clamp(164px,24vh,280px)}
+ .parts,.legend,.trail{padding:7px;font-size:13px}.parts{gap:4px}.parts button{padding:6px;font-size:12px}.trail span+span:before{margin:0 4px}
+ .meters div{padding:6px 2px}.meters small{font-size:12px}.meters b{font-size:13px}
+ aside{min-height:0;padding:16px 18px;gap:10px;font-size:15px;line-height:1.58}
+ h1{font-size:21px}#mark{font-size:13px}#watch{padding:8px 11px}
+ #reply,.knob label{font-size:14px}#actions{gap:6px}#actions .primary{font-size:16px}
+ .sheet{padding:10px 16px;font-size:13px}h2{font-size:15px;margin:0 0 6px}
+ td,th{padding:5px 4px;font-size:13px}th{font-size:12px}.sheet p{margin:6px auto}.stamp{padding:5px 9px}
+ .score p{font-size:14px;padding:3px 0}.bars{margin:4px 0}.bars div{font-size:12px}
+ footer{margin:0;display:block;padding:15px 18px}footer a{display:block;margin-top:7px}
+}
+</style></template>
+<dialog id="novice" aria-label="新手教学"><div id="courseRoot"></div></dialog>
+
 <!--
 The MIT License
 
@@ -2666,14 +2752,14 @@ function updateInstrument(){
 }
 
 // VC-ICP. Units are schematic, not fabrication dimensions.
-function makeMachine(host,input){
+function makeMachine(host,input,alternate=fallback){
  const T=THREE;
  const canvas=document.createElement('canvas');
  let renderer;
  try{
-  if(!canvas.getContext('webgl2',{antialias:true,alpha:true}))return fallback(host,input);
+  if(!canvas.getContext('webgl2',{antialias:true,alpha:true}))return alternate(host,input);
   renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
- }catch{return fallback(host,input)}
+ }catch{return alternate(host,input)}
  host.append(canvas);
  renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.3),1.75));
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.08,90);
@@ -3399,7 +3485,7 @@ function proExport(){
   if(m.mode==='check')m.windows.forEach((q,i)=>lines.push(['验证中',m.t,m.label,m.slot+1,'窗口 '+(i+1)+(q.ok?' 合格':' 失败'),q.p,q.flow,q.v,'','','','',m.lot]));
  }
  const csv=[h,...lines].map(v=>h.map((_,i)=>'"'+String(v[i]??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='ETCH300_3.3.0_L'+fleet.lot+'_'+Math.floor(fleet.t)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='ETCH300_3.4.0_L'+fleet.lot+'_'+Math.floor(fleet.t)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 function handlePro(d,btn){
  if(d.lab)return labAction(d);
@@ -3531,8 +3617,8 @@ document.addEventListener('click',ev=>{
 
 // Offline workbench. No network, no persistence and no connection to equipment.
 const quizItems=[
- ['腔压保持在 20 mTorr，腔里还有气体流动吗？',['肯定没有','进气和排气可同时进行','只有排气'],1,'压力稳定只说明气体收支接近平衡。看第 6 页的气路箭头。'],
- ['设定 150，回读 150，阀位比原来小。能判定少供吗？',['不能，先看设定有没有改','能，只要阀位下降','能，原来设定是 180'],0,'第 7 页改的是配方。应比较当时的设定与反馈。'],
+ ['腔压保持在 20 mTorr，腔里还有气体流动吗？',['肯定没有','进气和排气可同时进行','只有排气'],1,'压力稳定只说明气体收支接近平衡。看教学指导书第 11 页的对照读数。'],
+ ['设定 150，回读 150，阀位比原来小。能判定少供吗？',['不能，先看设定有没有改','能，只要阀位下降','能，原来设定是 180'],0,'先对照教学指导书第 11 页的调参练习。应比较当时的设定与反馈。'],
  ['四个腔都显示 126 sccm，设定均为 180。下一步看什么？',['挑一个腔当标准','读数一致就放行','核对设定、历史记录与共用条件'],2,'四个数可以一起偏低。横向对照能漏掉共同偏移。'],
  ['同一高档设定 180，回读 126。校核容积后压升反算 180，优先核对哪里？',['回读通道','过滤支路','直接调高流量'],0,'在单故障假设下，独立压升支持实际流量达标。'],
  ['验证片三个窗口都合格，尚未确认终点。现在能放行吗？',['可以，平均值已达标','等终点和回片，四腔模式再人工放行','清空记录就可以'],1,'本模型还要求有效终点与回片。实片质量不在仿真验收内。']
@@ -3546,7 +3632,7 @@ function labView(section){
    const cold=!fleet&&!r.on&&!r.trip&&!r.fault&&r.mode==='work'&&r.utilitiesOK&&!r.resumeFault;
    body=`<div class="pathRow"><b>01</b><div><strong>压力正常，进气就正常吗？</strong><p>从四腔并行观察 F-01 和排气阀。可选相邻两腔或四腔一起少供。稳气表和主刻表分开看。</p></div><button data-lab="many">四腔并行</button></div>
    <div class="pathRow"><b>02</b><div><strong>相同报警，四种部件原因</strong><p>单片自动开机。F101 后先在故障页确认并初判，再隔离退片。到维修页校核容积，做两档测试，再选部件。误修会被复测拦住。</p></div><button data-lab="hide" class="primary" ${cold&&r.config.open[0]&&r.config.flows[0]===180?'':'disabled'}>开始部件盲测</button></div>
-   <div class="pathRow"><b>03</b><div><strong>把你的证据讲给别人听</strong><p>看完六课后做一次自测。五题全部选完再看解析，盲测和自测都可以导出本次记录。</p></div><button data-lab="quiz">开始自测</button></div>
+   <div class="pathRow"><b>03</b><div><strong>把你的证据讲给别人听</strong><p>学完新手教学后做一次自测。五题全部选完再看解析，盲测和自测都可以导出本次记录。</p></div><button data-lab="quiz">开始自测</button></div>
    <div class="labNotice"><b>独立实验</b>　上方选「微漂移」「共用气路」或「维护放行」。三项各用独立模拟批次，切换标签保留进度。<br>${cold?'部件盲测要求第一路启用，设定 180 sccm。可用默认配方。':'部件盲测须从单片冷机开始。保留当前进度请关闭本窗口。另开一个网页可并排实验。'}<br>本页对照实验独立运行。页面刷新会清除当前记录。仅限离线教学。</div>`
  }
  if(section==='power'){
@@ -3567,7 +3653,7 @@ function labView(section){
    quizItems.map(([title,choices,ok,why],i)=>`<fieldset><legend>${i+1}　${title}</legend>${choices.map((op,k)=>`<label><input type="radio" name="q${i}" data-question="${i}" value="${k}" ${quizDone?'disabled':''} ${quizAnswers[i]===k?'checked':''}>${op}</label>`).join('')}${quizDone?`<p class="labNotice">${quizAnswers[i]===ok?'正确':'再想一想'} · ${choices[ok]}。${why}</p>`:''}</fieldset>`).join('')+
    (quizDone?'<button data-lab="saveQuiz">导出答题记录</button> <button data-lab="repeat">重新答题</button>':`<button class="primary" id="gradeBtn" data-lab="grade" ${count<5?'disabled':''}>提交答案　${count} / 5</button>`);
  }
- modal('进阶实验　/　ETCH 300 3.3.0',`<section class="lab"><div class="labNav">${menu}</div>${body}</section>`);
+ modal('进阶实验　/　ETCH 300 3.4.0',`<section class="lab"><div class="labNav">${menu}</div>${body}</section>`);
  if(section==='vol')labVolume(100)
 }
 function labVolume(n){
@@ -3588,7 +3674,7 @@ document.addEventListener('change',e=>{
 function labFile(name,lines){
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
- link.download='ETCH300_3.3.0_'+name+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ link.download='ETCH300_3.4.0_'+name+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
 }
 function labAction(d){
  const k=d.lab;
@@ -3596,7 +3682,7 @@ function labAction(d){
  if(k==='size')labVolume(+d.n);
  if(k==='grade'&&quizAnswers.filter(Number.isInteger).length===5){quizDone=true;labView('quiz')}
  if(k==='repeat'){quizAnswers=[];quizDone=false;labView('quiz')}
- if(k==='saveQuiz'&&quizDone)labFile('五题自测',['ETCH 300 3.3.0　离线教学自测　'+new Date().toLocaleString(),...quizItems.map(([q,c,i,why],j)=>[j+1,q,'本次选择 '+c[quizAnswers[j]],'参考 '+c[i],why].join('　'))]);
+ if(k==='saveQuiz'&&quizDone)labFile('五题自测',['ETCH 300 3.4.0　离线教学自测　'+new Date().toLocaleString(),...quizItems.map(([q,c,i,why],j)=>[j+1,q,'本次选择 '+c[quizAnswers[j]],'参考 '+c[i],why].join('　'))]);
  if(k==='many')teamMenu();
  if(k==='hide'){
    const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -3617,7 +3703,7 @@ function lineEvidence(q){
  return q?[q.sp,plain(q.pv,2),plain(q.nominal,2),plain(q.flow,2),plain(q.inlet,1),plain(q.loss,1)].join(' / '):'待测'
 }
 function exportTicket(a){
- const rows=['ETCH 300 3.3.0　模拟工单　'+new Date().toLocaleString(),'初判 '+(defects[a.firstGuess]?.[0]||'未提交'),'设定 / 回读 / 80 L 估算 / 校核后估算（sccm） / 入口指数 / 过滤压差指数'];
+ const rows=['ETCH 300 3.4.0　模拟工单　'+new Date().toLocaleString(),'初判 '+(defects[a.firstGuess]?.[0]||'未提交'),'设定 / 回读 / 80 L 估算 / 校核后估算（sccm） / 入口指数 / 过滤压差指数'];
  for(const [i,x] of a.history.entries())rows.push('第 '+(i+1)+' 次 · 估容 '+plain(x.volume,2)+' L',lineEvidence(x.low),lineEvidence(x.high),componentNames[x.k],'复测 '+lineEvidence(x.after),x.after?x.ok?'高档通过':'高档未通过':'尚未复测');
  if(!a.complete)rows.push('本轮低档 '+lineEvidence(a.current[90]),'本轮高档 '+lineEvidence(a.current[180]));
  if(a.complete)rows.push('模拟工单对应措施 '+componentNames[a.cause],'练习成绩 '+r.scored.score,'主刻终点 '+r.epdSeconds+' s　已回片');
@@ -3771,7 +3857,7 @@ function qual21(o){
 }
 function deskHTML(id){return ({drift:drift21,line:line21,qual:qual21})[id](bench[id])}
 function deskReport(id,o){
- const lines=['ETCH 300 3.3.0　离线教学实验　'+new Date().toLocaleString(),'所有结果为模拟数据。'];
+ const lines=['ETCH 300 3.4.0　离线教学实验　'+new Date().toLocaleString(),'所有结果为模拟数据。'];
  if(id==='drift'){
    lines.push('F-01 180 sccm　种子 '+o.seed+'　噪声 '+o.noise+'×　设定幅度 '+o.pct+'%　形成时间 '+o.secs+' s',
    o.run.alarm?o.run.alarm+' 首报 +'+dnum(o.run.delay)+' s':'未报警');
@@ -3812,7 +3898,7 @@ const hmi={display:'solid', follow:true, parts:'', log:'all', section:'', page:'
 const isEng=()=>document.body.classList.contains('engineer');
 const off3D=()=>!!$('backup');
 function originNotes(){
- return '<div class="originNote"><b>ETCH 300　/　3.3.0　独立教学仿真</b><p>封闭机柜、四个装载位置和侧护板参考北方华创 ACE E300 的公开产品图。可操作片盒只有 LP01。屏幕分区参考公开 Oxford RIE 教学操作资料。四腔调度、时序、告警、配方和维修判据均沿用本项目的教学内核。没有原厂软件或实体设备连接。</p><a href="https://www.naura.com/product/details_15_2469.html" target="_blank" rel="noopener">北方华创产品图 ↗</a>　<a href="https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/a/194/files/2023/08/Oxford_RIE_SOP.pdf#page=7" target="_blank" rel="noopener">南加大 Oxford RIE 资料 ↗</a></div>';
+ return '<div class="originNote"><b>ETCH 300　/　3.4.0　独立教学仿真</b><p>封闭机柜、四个装载位置和侧护板参考北方华创 ACE E300 的公开产品图。可操作片盒只有 LP01。屏幕分区参考公开 Oxford RIE 教学操作资料。四腔调度、时序、告警、配方和维修判据均沿用本项目的教学内核。没有原厂软件或实体设备连接。</p><a href="https://www.naura.com/product/details_15_2469.html" target="_blank" rel="noopener">北方华创产品图 ↗</a>　<a href="https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/a/194/files/2023/08/Oxford_RIE_SOP.pdf#page=7" target="_blank" rel="noopener">南加大 Oxford RIE 资料 ↗</a></div>';
 }
 function setDisplay(v){
  hmi.display=v==='solid'&&off3D()?'map':v;
@@ -4040,7 +4126,7 @@ function paintHMI(){
  paintPermits()
 }
 document.addEventListener('keydown',ev=>{
- if(ev.key!=='Escape'||$('dialog').open)return;
+ if(ev.key!=='Escape'||$('novice').open||$('dialog').open)return;
  if(hmi.parts)hmi.parts='';else document.body.classList.remove('expanded');
  paintHMI()
 });
@@ -4172,6 +4258,7 @@ function operatorSteps() {
   const parallel = fleet ? ' open' : '';
   const single = fleet ? '' : ' open';
   return `<div id="helpSteps">
+    <button data-course>新手教学 · 跟着做一遍</button>
     <p class="helpStatus">${r.on ? (paused ? '当前已暂停。关闭指南后，点顶部「继续」再运行。' : '阅读时仿真暂时停止，关闭指南后继续运行。') : '当前未上电。关闭指南后，可从下方的「自动单片」开始。'}</p>
     <details${parallel}><summary>四腔演示怎么操作？</summary>
       <ol>
@@ -4196,7 +4283,7 @@ function operatorSteps() {
         <li>确认三个窗口合格、终点确认、晶圆回槽，再点「人工放行」。等新片派入后导出记录。</li>
       </ol>
     </details>
-    <div class="helpReading"><a href="start.html" target="_blank" rel="noopener">图文操作指南 ↗</a><a href="guide.pdf" target="_blank" rel="noopener">原理图解 PDF（旧版）↗</a></div>
+    <div class="helpReading"><a href="start.html" target="_blank" rel="noopener">图文操作指南 ↗</a><a href="guide.pdf" target="_blank" rel="noopener">新版教学指导书 PDF ↗</a></div>
   </div>`;
 }
 
@@ -4588,7 +4675,7 @@ function download(events,measurement=false){
  const names={pc:'pc_Pa',ll:'ll_Pa',fore:'fore_Pa',ps:'target_Pa',he:'He_Torr',heFlow:'He_sccm',t:'t_s',rf:'source_W',ref:'reflected_W',bias:'bias_W',bref:'bias_reflected_W',dc:'dc_V',v:'apc_pct',cmd:'cmd_pct',baseline:'base_pct'};
  const cell=x=>typeof x==='number'?rnd(x,8):'"'+String(x).replaceAll('"','""')+'"';
  const csv=[Object.keys(flatten(rows[0])).map(k=>names[k]||(/^(flow|sp)/.test(k)?k+'_sccm':k)).join(','),...rows.map(x=>Object.values(flatten(x)).map(cell).join(','))].join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='ETCH300_3.3.0_'+(measurement?'measure':events?'events':'signals')+'_'+Math.floor(r.t)+'s.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='ETCH300_3.4.0_'+(measurement?'measure':events?'events':'signals')+'_'+Math.floor(r.t)+'s.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 $('speed').onchange=()=>{last=performance.now();refresh()};
 document.addEventListener('click',e=>{
@@ -4676,7 +4763,7 @@ function frame(now){
  const delta=clamp((now-last)/1000,0,.32);last=now;
  // Present the first pose before advancing the clock, even on a busy GPU.
  if(showingStart)showingStart=false;
- else if(r.on&&!paused&&!($('dialog').open&&$('helpSteps'))){
+ else if(r.on&&!paused&&!$('novice').open&&!($('dialog').open&&$('helpSteps'))){
    const choice=$('speed').value;
    debt=advancePlayback(delta,debt,r,fleet,choice);
    if(prev!==r.busy||speed!==playbackRate(r,fleet,choice)||now-lastPaint>95||!r.on){lastPaint=now;refresh()}else if(!mimic&&hmi.display==='solid')model.update(r,debt,speed,!isEng()&&!hmi.parts)
@@ -4704,5 +4791,420 @@ tab('startup');curve('vac',false);showView();
 if(['#pickup','#close'].includes(location.hash))pickupLesson(location.hash==='#close');
 openExercise(location.hash);
 refresh();requestAnimationFrame(frame)
+
+// Each lesson owns its Station or Fleet. Never modify the operator's running lot.
+;(() => {
+  const dialog = $('novice'), root = $('courseRoot').attachShadow({mode:'open'});
+  const find = id => root.getElementById(id);
+  const lessons = ['认识刻蚀','认清部件','跟着晶圆走','亲手跑一片','调参数','查流量报警','验证与放行','随堂自测'];
+  const num = n => String(n).padStart(2,'0');
+  const btn = (id, label, cls='') => '<button data-do="'+id+'" class="'+cls+'">'+label+'</button>';
+  const next = label => btn('next',label+'　→','primary');
+  const readout = pairs => '<div class="meters">'+pairs.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>';
+  root.innerHTML = '<div class="mast"><div><strong>ETCH 300</strong><span>新手教学</span></div><button data-do="exit">返回实训台 ×</button></div>'+
+    '<main><nav aria-label="选课"></nav><section><article><div class="strip"><i></i><span id="label"></span><small>教学仿真</small></div>'+
+    '<div id="rig" hidden></div><div id="graph"></div><div id="meters"></div></article>'+
+    '<aside><div id="mark"></div><h1 id="question" tabindex="-1"></h1><div id="why"></div><div id="watch"></div>'+
+    '<div id="reply" role="status"></div><div id="actions"></div><div id="foot"></div></aside></section>'+
+    '<footer><span>只用于理解模拟过程，不能用于操作真实设备。退出后实训台恢复原状态，刷新会清空练习。</span>'+
+    '<a href="guide.pdf" target="_blank" rel="noopener">教学指导书 PDF ↗</a></footer></main>';
+  root.prepend($('courseStyle').content.cloneNode(true));
+  const nav=root.querySelector('nav');
+  let lesson=0, step=0, seen=new Set(), done=new Set(), unit, station, model, flat=false;
+  let team, pm, variant='supply', snapshot, trial, variable, guess, locked=false;
+  let feedback='', wrong=false, answers=[], misses=new Set(), completedCases=new Set();
+  const names=['片盒','装载锁','真空机械臂','工艺腔','供气柜','泵组','操作屏'];
+  const keys=['face','ll','transfer','pc','bay','pump','panel'];
+  const parts=[
+    ['晶圆从哪里来？','晶圆是用来制作芯片的圆片。片盒像带编号的抽屉，机械手从指定槽位取片。','看机柜正面。片盒也叫 FOUP。本练习只用第一个装载位 LP01，第一片叫 W01。'],
+    ['为什么需要两道门？','片盒这边是常压（约 1 atm），工艺腔里气体很少。装载锁（LL）像过渡间，先关外门、抽气，再开内门。','找常压区和真空区之间的小室。两道门分开开，外面的空气就不会直接冲进真空区。'],
+    ['谁把晶圆送到指定的腔？','真空传送腔（TM）里的机械臂从装载锁取片，转向空闲的工艺腔。','中间的机械臂服务四个工艺腔。加工完，它还要把晶圆接回来。'],
+    ['晶圆在哪里加工？','工艺腔（PM）里有托住晶圆的静电吸盘。气体和射频能量在这里共同起作用。','找圆形腔体。PM01 到 PM04 是四个并列工位，一片只去其中一个。'],
+    ['气体怎么定量送进去？','供气柜内的质量流量控制器（MFC）按设定值送气，并把测到的流量显示出来。','记住第一路气体叫 F-01。设定是希望送多少，回读是表上显示多少。两者可能不同。'],
+    ['气体进来后往哪儿走？','泵组抽走气体和部分反应产物。排气路上的节流阀调节抽走的速度，帮助维持压力。','想象水池一边进水一边排水。流入变小，排出也跟着变小，水位仍可能不变。'],
+    ['操作员盯着什么？','操作屏把看不见的状态变成数字和提示。先确认选中了哪个腔，再看它正在做哪一步。','看到报警先记下腔号、工序和读数。切错腔，看到的可能全是正常值。']
+  ];
+  const trip=[
+    [0,'片盒取片','常压机械手从片盒拿出 W01，经过对准器，让晶圆方向和位置对得上。','先记下原槽位，做完还要送回这里。'],
+    [1,'关外门，抽气','晶圆进入装载锁。关上外门后，泵把里面的空气抽走。','等压力接近真空侧，内门才允许打开。'],
+    [2,'在真空中转运','真空机械臂接过晶圆，转向这次分配到的工艺腔。','本次只去 PM01。其余三腔可以同时加工别的片。'],
+    [3,'夹紧后刻蚀','静电吸盘固定晶圆。通气、稳压、开启射频后，等离子体参与去除薄膜。','加工结束要先停射频、吹扫，再解除吸附。'],
+    [2,'真空机械臂接回','加工结束的晶圆仍在真空里，机械臂按原路把它接回来。','要先隔开工艺腔，再让装载锁恢复常压。'],
+    [1,'关内门，恢复常压','装载锁接收晶圆，关内门后充气，慢慢恢复到外面的压力。','两侧压力接近后，才可以打开外门。'],
+    [0,'回到原槽','常压机械手把 W01 放回片盒。关门后，这片晶圆的路线才算走完。','回想一下，同一间装载锁，进片时抽气，出片时回压。']
+  ];
+  const moves={
+    power:[6,'先让控制器自检，后面的泵、阀和机械手才有控制信号。','看下一项是否变成「核验公用工程」。'],
+    utils:[6,'机器需要压缩空气、冷却水、排风和氮气。缺一项，后面的动作可能被拦住。','四项都通过，才轮到启动泵组。'],
+    vac:[5,'工艺腔要先抽走空气，才能在低压环境中控制气体。','看腔压下降，泵转速升高。'],
+    gauges:[5,'真空规就是测压力的表。先确认读数可用，才能据此判断是否开阀。','抽气完成和测量有效是两件事。'],
+    llinit:[1,'装载锁连接两个压力环境，需要先检查门、阀和压力。','确认装载锁在常压侧待命。'],
+    home:[2,'机械手先回到已知位置，之后才能准确找槽位。','还没有取片，晶圆应留在片盒。'],
+    base:[3,'没有通工艺气体时的压力叫本底。先看它，后面才好判断气体带来的变化。','看此刻的工艺腔压力，和进气后的压力对比。'],
+    approve:[6,'配方就是这次加工要用的设置。确认后，本片按这组条件运行。','流量 180、压力 20、源功率 800。sccm、mTorr 和 W 分别是这三项的单位。'],
+    lid:[0,'片盒对接后，先打开装载锁靠外的一道门。','外门开启，内门保持关闭。'],
+    load:[0,'常压机械手取出第一片，对准后放进过渡间。','晶圆位置会从 FOUP（片盒）变成 LL-A（装载锁）。'],
+    close:[1,'外门敞开时，空气不断进入，装载锁抽不下去。','先看门合拢，下一步才开始抽气。'],
+    ll:[1,'把装载锁的压力降到接近真空传送腔，避免开门时气流突变。','看锁室压力下降。晶圆暂时还在 LL-A。'],
+    gate:[1,'两边压力接近后，打开通向真空传送腔的内阀。','阀打开只是让出通道，晶圆还没走。'],
+    send:[2,'真空机械臂从装载锁取片，送往分配好的工艺腔。','晶圆位置应变成 PM01。'],
+    isolate:[3,'将工艺腔与传送区隔开，才能单独控制加工环境。','观察晶圆仍在 PM01，通道已关闭。'],
+    chuck:[3,'静电吸盘把晶圆固定住，背面的氦气帮助传热。','晶圆落到吸盘上，随后可以进气。'],
+    gas:[4,'先让进气和抽气达到平衡，给后面的放电一个稳定环境。','看 F-01 接近 180 sccm、腔压接近 20 mTorr。'],
+    strike:[3,'射频给气体提供能量，形成含活性粒子和离子的等离子体。','接下来四段由配方自动执行。这里会逐段停住，方便看清楚。'],
+    bt:[3,'先处理表面，让主刻蚀从比较一致的状态开始。','这一段结束后进入主刻蚀。'],
+    main:[3,'等离子体作用在露出的薄膜上。模型用光信号的变化判断是否到达终点。','看剩余膜量下降和终点状态变化。膜量是模型中的相对数。'],
+    over:[3,'有些区域可能去得慢。模型在主刻蚀后多留一小段时间，用来清除残留。','时间过长也可能影响下面的材料，实际工艺需要另外验证。'],
+    purge:[4,'停止放电和工艺进气，用吹扫和抽气带走残余气体。','看流量回落，等到可以解除吸附。'],
+    release:[3,'静电吸盘（ESC）松开晶圆，顶针抬起，机械臂才能接片。','解除吸附后，位置仍在 PM01。'],
+    backgate:[3,'工艺腔和传送腔压力重新接近后，才打开回程通道。','接下来由真空机械臂接片。'],
+    back:[2,'机械臂将晶圆从 PM01 送回装载锁。','看位置变回 LL-A，外门仍然关着。'],
+    seal:[1,'关内阀，把装载锁和真空传送腔分隔开。','下一步只给装载锁回压。'],
+    vent:[1,'向装载锁充气，让它重新接近外部压力。','看锁室压力回升，工艺腔仍保持低压。'],
+    open:[1,'装载锁已经回到常压，可以打开外门。','常压机械手现在能接近晶圆。'],
+    take:[0,'晶圆回到出发的片盒槽位，方便追溯它的加工记录。','看晶圆回到 FOUP，还要关门收尾。'],
+    shut:[0,'关闭外门，完成本次传片循环。','查看本片的路线记录和模拟用时。']
+  };
+  const svg = (inside,label) => '<svg viewBox="0 0 560 310" role="img" aria-label="'+label+'">'+inside+'</svg>';
+  function sectionView(after){
+    const holes=[150,260,370];
+    return svg('<text x="36" y="39">晶圆局部剖面　/　'+(after?'刻蚀后':'刻蚀前')+'</text>'+
+      '<rect x="62" y="209" width="436" height="53" fill="#526c82"/><text x="280" y="242" text-anchor="middle">晶圆基底</text>'+
+      '<rect x="62" y="132" width="436" height="77" fill="#65b6e2"/><rect x="62" y="104" width="436" height="28" fill="#f3bd56"/>'+
+      holes.map(x=>'<rect x="'+x+'" y="104" width="40" height="'+(after?105:28)+'" fill="#102a3c"/>'+
+        '<path d="M'+(x+20)+' 65v'+(after?115:50)+'m-7 -7 7 7 7 -7" stroke-width="3" fill="none" stroke="#e3f5ff"/>').join('')+
+      '<text x="280" y="292" text-anchor="middle" fill="#afd2e6">'+(after?'开口下方留下凹槽':'箭头对准没有被保护的区域')+'</text>','刻蚀'+(after?'后':'前')+'的薄膜剖面示意');
+  }
+  function mapView(index,route=false){
+    const xy=[[10,130],[151,130],[292,130],[433,130],[433,23],[433,237],[10,23]];
+    return svg('<path d="M70 65v85h419V45v218" fill="none" stroke="#7294ab" stroke-width="4" stroke-dasharray="7 6"/>'+
+      xy.map(([x,y],i)=>'<g '+(lesson===1?'data-part="'+i+'"':'')+' transform="translate('+x+' '+y+')"><rect width="117" height="57" rx="6" fill="'+(i===index?'#ffcc68':'#23465d')+'" stroke="#789db4"/><text x="58.5" y="35" text-anchor="middle" fill="'+(i===index?'#112c3d':'white')+'">'+names[i]+'</text></g>').join('')+
+      (route?'<g style="transform:translate('+(xy[index][0]+58)+'px,104px)"><ellipse rx="24" ry="9" fill="#70daec" stroke="white" stroke-width="2"/></g><text x="20" y="246">W01　'+(lesson===3||step===6?'已回槽':step<3?'进片　→':step===3?'加工中':'←　回片')+'</text>':'<text x="20" y="269">设备位置示意'+(lesson===1?' · 可点选':'')+'</text>'),'机台功能示意，当前为'+names[index]);
+  }
+  let viewIndex;
+  function choosePart(i){
+    if(lesson!==1||i<0||i>=parts.length)return;
+    step=i;seen.add(i);feedback='';render();
+  }
+  function machine(i,sim,pose=''){
+    viewIndex=i;
+    const rig=find('rig');
+    rig.hidden=false;
+    if(!model)model=makeMachine(rig,area=>{
+      const j=/^pm/.test(area)?3:/^mfc/.test(area)?4:({lid:1,load:0,gate:2,screen:6,power:6,auto:6,stop:6,pump:5,bay:4,chamber:3})[area];
+      if(j!==undefined)choosePart(j);
+    },host=>{
+      flat=true;
+      return {update(){host.innerHTML=mapView(viewIndex)},cut(){},setView(){}};
+    });
+    model.update(sim,0,1,true);
+    model.cut([1,2,3].includes(i));
+    model.setView(keys[i],true,pose);
+    find('label').textContent=names[i]+'　/　'+(flat?'平面示意':lesson===1?'可拖动旋转':'三维演示');
+  }
+  const fmtP = p=>p>100000?'约 1 atm':p>100?Math.round(p)+' Pa':p*mt<.005?'＜0.01 mTorr':(p*mt).toFixed(2)+' mTorr';
+  function live(){
+    const m=station,k=sequence[step],phase=step<12?'起步':step<17?'进片':step<22?'加工':'回片';
+    let values=[['晶圆',m.place],['工艺腔压',fmtP(m.pc)],['锁室压力',fmtP(m.ll)]];
+    if(k==='vac')values[2]=['泵转速',Math.round(m.rpm)+' rpm'];
+    if(k==='gas'||k==='purge'||k==='strike')values[2]=['F-01',m.pv[0].toFixed(1)+' sccm'];
+    if(['bt','main','over'].includes(k))values=[['晶圆',m.place],['剩余膜量',m.film.toFixed(1)+'%'],['终点',m.epd?'已确认':'等待中']];
+    if(k==='approve')values=[['流量',m.config.flows[0]+' sccm'],['压力',Math.round(m.config.press*mt)+' mTorr'],['源功率',m.config.source+' W']];
+    if(k==='utils')values=Object.entries(m.util).map(([key,val])=>[utilities[key].split(' ').at(-1),val?'正常':'待查']);
+    if(!k)values=[['原槽',m.routeLog[0].wafer],['工艺腔',m.routeLog[0].pm],['模拟用时',m.routeLog[0].time+' s']];
+    find('meters').innerHTML=readout(values);
+    if(k)find('label').textContent=phase+'　/　'+names[viewIndex]+'　·　'+(locked?'执行中':'等待操作');
+  }
+  function operate(){
+    const k=sequence[step],m=station;
+    if(!k||locked)return;
+    if(m.busy!==k&&!m.action(k))return fail('这一步没有获准。请从本课开头重试。');
+    locked=true;render();
+    let count=0;
+    const batch=motion[k]?Math.max(4,Math.round(motion[k][1]*20/30)):k==='vac'?130:26;
+    function advance(){
+      if(!dialog.open){locked=false;return}
+      for(let i=0;i<batch&&m.busy===k&&count<18000;i++,count++)m.tick();
+      live();if(!flat)model.update(m,0,1,true);
+      if(m.busy===k&&count<18000)return setTimeout(advance,28);
+      locked=false;
+      if(m.busy===k||m.activeAlarm||m.trip||(k==='shut'&&m.routeLog[0]?.kind!=='done'))return fail('本次没有正常完成，请重做本课。');
+      feedback='已完成「'+phaseNames[k]+'」'+({
+        vac:'，泵转速 '+Math.round(m.rpm)+' rpm',load:'，晶圆在 '+m.place,ll:'，锁室压力 '+fmtP(m.ll),
+        send:'，已到 '+m.place,gas:'，流量 '+m.pv[0].toFixed(1)+' sccm',main:m.epd?'，终点已确认':'，未确认终点',
+        back:'，已回 '+m.place,take:'，晶圆已回槽'
+      }[k]||'')+'。';
+      step++;render();
+    }
+    advance();
+  }
+  const variables=[
+    ['F-01 流量','sccm',140,220,10,180,'流量是每分钟送进多少气体。保持目标压力不变，多送些气体，排气阀会怎么动？','气体进得多，要排得更快，阀门开大。进得少时，阀就关小。'],
+    ['目标压力','mTorr',16,28,2,20,'现在固定进气量。想让腔里多留一些气体、提高压力，排气阀应该怎样动？','目标压力越高，阀门关得越小，排出的气体也就越慢。'],
+    ['源功率','W',600,1000,100,800,'源功率给放电提供能量。只改这一项，同样刻蚀 15 秒后，膜还剩多少？','本模型中，源功率越高，同一时间里去掉的膜越多。仅凭这一项还判断不了产品质量。']
+  ];
+  const readings=new Map();
+  function sample(index,value){
+    const key=index+'-'+value;
+    if(readings.has(key))return readings.get(key);
+    const m=new Station(),vals=[180,20,800];
+    vals[index]=value;
+    if(!m.set({...m.config,flows:[vals[0],120,10,0],press:vals[1]/mt,source:vals[2]})||!m.action('auto'))throw Error('sample settings');
+    for(let n=0;n<16000;n++){
+      if(m.busy==='main'&&m.elapsed>=15){
+        const result=[m.pv[0],m.pc*mt,m.v*100,m.film];
+        readings.set(key,result);return result;
+      }
+      m.tick();
+    }
+    throw Error('sample timed out');
+  }
+  const table=(head,rows)=>'<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  function experiment(){
+    const [name,u,min,max,inc,ref]=variables[step];
+    const base=sample(0,180),now=sample(step,variable);
+    find('graph').innerHTML='<div class="sheet"><h2>主刻蚀第 15 秒</h2>'+table(['观察项','原来','这一次'],
+      ['流量 / sccm','腔压 / mTorr','排气阀开度','剩余膜量'].map((s,i)=>[s,...[base,now].map(x=>x[i].toFixed(i===1?2:1)+(i>1?'%':''))]))+
+      '<div class="bars">'+[base,now].map((x,i)=>'<div><span>'+(i?'本次':'原来')+'</span><i style="width:'+x[step===2?3:2]+'%"></i></div>').join('')+'</div>'+
+      '<small>横条表示'+(step===2?'剩余膜量':'排气阀开度')+'。每次只改一个设定，其余恢复默认。</small></div>';
+    return '<div class="knob"><label for="dial">'+name+'　<b id="value">'+variable+' '+u+'</b></label>'+
+      '<div>'+btn('minus','−')+'<input type="range" id="dial" min="'+min+'" max="'+max+'" step="'+inc+'" value="'+variable+'">'+btn('plus','＋')+'</div></div>';
+  }
+  function runTo(condition){
+    for(let i=0;i<20000&&!team.trip;i++){
+      if(condition())return true;
+      team.tick();
+    }
+    return false;
+  }
+  function prepareCase(){
+    team=new Fleet();pm=team.mods[1];guess='';snapshot=null;
+    if(!team.begin(1,variant)||!runTo(()=>pm.activeAlarm&&!pm.hold))throw Error('no training alarm');
+    trial={...pm.captured.gas};
+  }
+  function record(verified=false){
+    const test=pm.reports.at(-1);
+    if(verified){
+      return '<div class="sheet"><h2>PM02　/　同一片的三个观察窗口</h2>'+
+        table(['窗口','流量','腔压','结果'],snapshot.rows.map((w,i)=>['0'+(i+1),w.flow.toFixed(1),(w.p*mt).toFixed(2),w.ok?'合格':'复查']))+
+        '<p>流量用 sccm，腔压用 mTorr。判定还会检查其他信号。</p><div class="stamp">'+(snapshot.epd?'终点已确认':'待确认')+'　·　'+(snapshot.back?'验证片已回槽':'未回槽')+'</div></div>';
+    }
+    const f=x=>x.toFixed(2);
+    return '<div class="sheet"><h2>PM02　/　稳气时的记录</h2>'+
+      table(['观察项','参照','报警时'],[['F-01 / sccm',trial.set,f(trial.flow)],['腔压 / mTorr',f(trial.ps*mt),f(trial.pc*mt)],['排气阀开度',f(trial.base)+'%',f(trial.v)+'%']])+
+      '<p>流量和压力对照设定值，阀门对照正常估计值。</p>'+
+      '<div class="stamp">压升反算　'+(test?f(test.flow)+' sccm':'待测量')+'</div></div>';
+  }
+  const hypotheses = [ ['supply','实际送气偏少'], ['zero','表上的数偏低'] ];
+  function diagnosis(){
+    const q=pm.reports.at(-1);
+    const low=q&&Math.abs(q.flow-trial.flow)<Math.abs(q.flow-trial.set);
+    const tasks=[
+      ['两处读数对得上吗？','F-01 是第一路进气。要求送 180，仪表只显示约 126。先确认自己看到了哪一条报警。','确认只会记录你已看到它。故障依然存在。',btn('ack','确认报警','primary')],
+      ['先猜一猜，问题在哪边？','气量真的少了，或者流量表报低了，都能得到这个数。先记下猜想，稍后用另一种测法核对。','腔压看起来正常，因为排气阀也在调节。比较一下阀门开度。', hypotheses.map(([k,v])=>btn('guess-'+k,v)).join('')],
+      ['先把异常片退出来','记录的初判是「'+(hypotheses.find(a=>a[0]===guess)?.[1]||'待定')+'」。继续加工会让更多晶圆受到影响。','暂停给 PM02 派片并退回异常片。等到检修隔离，才允许测量。',btn('isolate','隔离与退片','primary')],
+      ['换一个办法量进气量','模型暂时隔开排气，在已知容积里观察压力上升有多快。气体进得越多，压力升得越快。','用这段压升估算流量，再和 126、180 对照。这样就不用只信原来的流量表。',btn('measure','开始测量 F-01','primary')],
+      ['现在该修哪里？','反算约 '+(q?q.flow.toFixed(2):'—')+' sccm。更接近原来的显示值 126，还是想送进去的 180？','如果两种测法都偏低，查供气。如果只有表上偏低，查回读通道。',hypotheses.map(([k])=>btn('fix-'+k,defects[k][1])).join('')],
+      ['检修已完成，还差一次验证',q?(low?'两种测法都接近 126，支持实际供气不足。':'反算接近 180，只有表上偏低，支持回读异常。'):'','初判'+(guess===variant?'和复测一致。':'已按测量结果修正。')+'接下来用一片新的晶圆检查修复效果。',next('去跑验证片')]
+    ];
+    return tasks[step];
+  }
+  function qualification(){
+    if(step===0)return ['修完就能继续生产吗？','先让 PM02 单独跑一片验证片。验证片用来检查检修后的表现，暂时还不能接正常任务。','要看同一片的三段数据、刻蚀终点和回槽状态。这个练习会加速跑完整片。',btn('check','运行验证片','primary')];
+    if(step===1)return ['三个窗口都合格了吗？','三个窗口是同一片在不同时间的观察记录。只看一瞬间，可能错过后面的波动。','再看下方是否同时写着「终点已确认」「验证片已回槽」。都满足后，允许系统重新派片。',btn('release','人工放行','primary')];
+    return ['PM02 已重新接到任务','放行后，PM02 收到了 '+pm.wid+'。看到新的片号，才能确认它真的回到了派片队列。','你已完成'+completedCases.size+' 种故障。两次报警的显示很像，能把它们区分开的是压升复测。',next('做随堂自测')+btn('other','换另一种故障再练')];
+  }
+  const quiz=[
+    ['干法刻蚀要在薄膜上做什么？',['给整片再加一层膜','去掉指定位置的材料'],'保护层上开口的位置露出了薄膜，刻蚀后这里形成凹槽。',1],
+    ['装载锁为什么先关外门再抽气？',['防止外面空气不断进来','为了多装一片晶圆'],'关门后才能把过渡间的压力降到接近真空侧。',0],
+    ['一片晶圆要依次走过四个工艺腔吗？',['四个都要走','本练习只去分配到的一个腔'],'四个工艺腔可以并行加工不同的晶圆。',1],
+    ['设定 180，显示 126，腔压正常。能直接判定供气坏了吗？',['还要用另一种方法复测','能，流量表已经说明了原因'],'排气阀能调节压力，回读也可能出错。对照压升反算，才能区分两个案例。',0],
+    ['什么时候能人工放行？',['检修按钮点完就行','三段合格、终点确认且验证片回槽后'],'检修动作和检修结果需要分开验证。放行后还应确认收到新任务。',1]
+  ];
+  function testPage(){
+    const q=quiz[step];
+    if(!q){
+      done.add(7);
+      return ['答完了，能讲一遍自己的判断吗？','你有 '+(quiz.length-misses.size)+' 题第一次就答对，'+misses.size+' 题经过复习后答对。','试着说清楚，为什么同样显示 126，两次检修却不一样？'+(done.size<8?' 顶部没打勾的课可以继续补。':''),btn('exit','返回实训台','primary')+btn('retry','重做自测')+btn('other','再练一次排障')];
+    }
+    const selected=answers[step],correct=selected===q[3],attempt=selected!==undefined;
+    return [q[0],attempt?q[2]:'先按自己的理解选。答错后会提示原因，可以再选一次。',correct?'答对了。':attempt?'再想一下，换一个答案。':'',correct?next(step===quiz.length-1?'查看结果':'下一题'):q[1].map((s,i)=>btn('answer-'+i,s,selected===i?'bad':'')).join('')];
+  }
+  function lessonInfo(){
+    let label='',graph='',meters='',data,index='',show=null;
+    if(lesson===0){
+      label='干法刻蚀　/　局部放大示意'; graph=sectionView(step);
+      meters='<div class="legend"><i></i>保护层<i></i>要刻的薄膜</div>';
+      data=step?['图案怎么留在晶圆上？','看三处凹槽。开口下面的薄膜被去掉，遮住的地方保留下来。实际轮廓会受材料和工艺影响。','这就是这台机器要完成的事。下一课去找送片、供气和抽气的部件。',next('去机台找部件')+btn('before','再看刻蚀前')]:
+        ['刻蚀机到底在做什么？','做芯片时，要在晶圆表面的薄膜上刻出图案。黄色保护层像一张开了孔的模板。','先看三个箭头。机器在低压下给气体加能量，形成等离子体，帮助去掉开口下方的蓝色薄膜。',btn('after','看看刻蚀后的变化','primary')];
+    }else if(lesson===1){
+      show=[step,unit];index='已看 '+seen.size+' / 7';
+      graph='<div class="parts">'+names.map((name,i)=>btn('part-'+i,(seen.has(i)?'✓ ':num(i+1)+' ')+name,i===step?'chosen':'')).join('')+'</div>';
+      const k=names.findIndex((_,i)=>!seen.has(i));
+      data=[...parts[step],k===-1?next('跟一片晶圆走一遍'):btn('part-'+k,'下一处 · '+names[k]+'　→','primary')];
+    }else if(lesson===2){
+      const [i,title,why,look]=trip[step];
+      label='W01　/　位置示意';index=(step+1)+' / 7';graph=mapView(i,true);
+      meters='<div class="trail">'+trip.map(([n],j)=>'<span class="'+(j===step?'here':'')+'">'+['片盒','锁室','转运','加工'][n]+'</span>').join('')+'</div>';
+      data=[title,why,look,next(step===6?'自己跑一片':'跟到下一站')+(step?btn('prev','上一站'):'')];
+    }else if(lesson===3){
+      const k=sequence[step],auto=['bt','main','over','purge'].includes(k);
+      index=k?num(step+1)+' / '+sequence.length:'已回槽';
+      if(k){
+        const [i,why,look]=moves[k];show=[i,station,k];
+        data=[phaseNames[k],why,look,locked?'<button disabled>模拟执行中…</button>':btn('run',(auto?'继续看 · ':'')+phaseNames[k]+'　→','primary')];
+        graph='<div class="meterline"><i style="width:'+100*step/sequence.length+'%"></i></div>';
+        if(auto)index+=' · 配方自动段';
+      }else{
+        label='W01　/　加工完成';graph=mapView(0,true);
+        data=['第一片已回到原槽','你从控制上电开始，把一片晶圆送进 PM01 加工，再送回了原槽。','这里记录的是仿真用时。下一课保持同一个比较时刻，只改变一个设定。',next('试着调参数')];
+      }
+    }else if(lesson===4){
+      label='对照实验　/　模拟读数';index=(step+1)+' / 3';
+      const [name,u,min,max,inc,ref,q,why]=variables[step];
+      const dial=experiment();
+      data=['改变'+name,q,variable===ref?'拖动滑条或点加减键，试一个不同的数。':why,dial+(variable!==ref?next(step===2?'去查报警':'试下一个参数'):'')];
+    }else if(lesson===5||lesson===6){
+      index=lesson===5?(step+1)+' / 6':(step+1)+' / 3';
+      label='PM02　/　模拟工单 '+(variant==='supply'?'A':'B');
+      graph=record(lesson===6&&step>0);
+      data=lesson===5?diagnosis():qualification();
+      if(lesson===5&&step===0)data[3]+=btn('other','换到工单 '+(variant==='supply'?'B':'A'));
+    }else{
+      label='随堂自测　/　答题记录';index=step<quiz.length?(step+1)+' / '+quiz.length:'已完成';
+      data=testPage();
+      graph='<div class="sheet score">'+quiz.map(([title,, ,key],i)=>'<p><b>'+num(i+1)+'</b>'+['刻蚀目的','装载锁','晶圆路线','流量复测','恢复派片'][i]+'<span>'+(answers[i]===key?(misses.has(i)?'重答正确':'正确'):i===step?'本题':'待答')+'</span></p>').join('')+'</div>';
+    }
+    if(lesson===0&&step||lesson===1&&seen.size===7||lesson===2&&step===6||lesson===3&&!sequence[step]||lesson===4&&step===2&&variable!==800||lesson===5&&step===5||lesson===6&&step===2)done.add(lesson);
+    find('rig').hidden=!show;find('label').textContent=label;
+    find('graph').innerHTML=graph;find('meters').innerHTML=meters;
+    if(show)machine(...show);
+    if(lesson===3)live();
+    const [heading,why,look,actions]=data;
+    find('mark').textContent='第 '+num(lesson+1)+' 课　'+lessons[lesson]+(index?'　·　'+index:'');
+    find('question').textContent=heading;
+    find('why').textContent=why;
+    find('watch').textContent=look;
+    find('reply').textContent=feedback;
+    find('reply').className=wrong?'wrong':'';
+    find('actions').innerHTML=actions;
+    find('foot').innerHTML=locked?'':btn('retry',lesson===6?'从排障重练':'重做本课')+(lesson&&lesson!==6?btn('back','上一课'):'');
+  }
+  function render(){
+    lessonInfo();
+    nav.innerHTML=lessons.map((s,i)=>'<button data-do="go-'+i+'" '+(lesson===i?'aria-current="step"':'')+(locked?' disabled':'')+'><small>'+(done.has(i)?'✓':num(i+1))+'</small>'+s+'</button>').join('');
+    const active=nav.children[lesson];
+    nav.scrollLeft=active.offsetLeft-nav.offsetLeft-(nav.clientWidth-active.clientWidth)/2;
+  }
+  function enter(n){
+    if(n===6&&!(lesson===5&&step===5)){
+      if(lesson===6)return render();
+      if(lesson===5){feedback='先在第 6 课完成检修，才能运行验证片。';render();return}
+      n=5;feedback='验证片需要接着工单做。先完成本课的排查和检修。';
+    }
+    lesson=n;step=0;
+    if(n===1){unit=new Station();seen=new Set([0])}
+    if(n===3)station=new Station();
+    if(n===4)variable=variables[0][5];
+    if(n===5)prepareCase();
+    if(n===7){answers=[];misses=new Set()}
+    render();dialog.scrollTop=0;
+  }
+  function fail(message){wrong=true;feedback=message;render()}
+  function adjust(value){
+    const [,,min,max]=variables[step];
+    variable=Math.min(max,Math.max(min,value));
+    experiment();
+    find('value').textContent=variable+' '+variables[step][1];
+    find('dial').value=variable;
+    const changed=variable!==variables[step][5];
+    find('watch').textContent=changed?variables[step][7]:'拖动滑条或点加减键，试一个不同的数。';
+    const cta=find('actions').querySelector('.primary');
+    if(changed&&!cta)find('actions').insertAdjacentHTML('beforeend',next(step===2?'去查报警':'试下一个参数'));
+    if(!changed&&cta)cta.remove();
+    if(changed&&step===2)done.add(4);
+  }
+  function handle(id){
+    if(id==='exit'){dialog.close();return}
+    if(locked)return;
+    const [action,key]=id.split('-');
+    feedback='';wrong=false;
+    if(action==='go')return Number(key)===lesson?render():enter(+key);
+    if(id==='retry')return enter(lesson===6?5:lesson);
+    if(id==='back')return enter(lesson-1);
+    if(id==='before')step=0;
+    if(id==='after')step=1;
+    if(action==='part')return choosePart(+key);
+    if(id==='prev')step--;
+    if(id==='next'){
+      if(lesson===2&&step<6||lesson===7)step++;
+      else if(lesson===4&&step<2)variable=variables[++step][5];
+      else return enter(lesson+1);
+    }
+    if(id==='run')return operate();
+    if(id==='plus'||id==='minus')return adjust(variable+(id==='plus'?1:-1)*variables[step][4]);
+    if(id==='other'){variant=variant==='supply'?'zero':'supply';return enter(5)}
+    if(action==='answer'){
+      answers[step]=+key;
+      if(+key!==quiz[step][3])misses.add(step);
+    }
+    if(lesson===5&&['ack','guess','isolate','measure','fix'].includes(action)){
+      if(action==='ack'&&!pm.action('ack'))return fail('请先核对当前报警。');
+      if(action==='guess'){
+        if(!pm.propose(key))return fail('初判未记录。');
+        guess=key;
+      }
+      if(action==='isolate'){
+        if(!pm.action('safe')||!runTo(()=>pm.maintenance))return fail('未完成退片，请重做本课。');
+        feedback='异常片已退回，PM02 已隔离。';
+      }
+      if(action==='measure'&&(!pm.test(0)||!runTo(()=>!pm.busy&&pm.reports.length)))return fail('没有取得完整读数，请重新排查。');
+      if(action==='fix'){
+        const result=pm.reports.at(-1).flow;
+        const actual=Math.abs(result-trial.set)<Math.abs(result-trial.flow)?'zero':'supply';
+        if(key!==actual)return fail(actual==='zero'?'再看反算值，接近设定的 180。哪一个读数偏低了？':'再看反算值，它和仪表都只有约 126。只修表能补足气量吗？');
+        if(!pm.repair(key))return fail('检修没有完成，请重新排查。');
+        feedback='已模拟执行「'+defects[key][1]+'」。';
+      }
+      step++;
+    }
+    if(id==='check'){
+      if(!pm.action('check')||!runTo(()=>pm.pass&&pm.wafer==='empty'&&pm.fixed))return fail('验证未通过，请从排障重练。');
+      snapshot={rows:pm.windows.slice(),epd:pm.epd,back:pm.wafer==='empty'};
+      if(snapshot.rows.length!==3||!snapshot.rows.every(w=>w.ok)||!snapshot.epd)return fail('验证记录不完整，不能放行。');
+      step++;
+    }
+    if(id==='release'){
+      if(!team.release(pm)||!runTo(()=>pm.reserved&&!pm.retired))return fail('尚未确认派片，请从排障重练。');
+      completedCases.add(variant);step++;
+    }
+    render();
+  }
+  root.addEventListener('input',e=>{if(e.target.id==='dial')adjust(+e.target.value)});
+  root.addEventListener('click',e=>{
+    e.stopPropagation();
+    const item=e.target.closest('[data-do],[data-part]');
+    if(!item)return;
+    if(item.hasAttribute('data-part'))choosePart(+item.dataset.part);
+    else handle(item.dataset.do);
+    if(!locked&&dialog.open&&!['plus','minus'].includes(item.dataset.do)){
+      find('question').focus({preventScroll:true});
+      dialog.scrollTop=0;
+    }
+  });
+  function openCourse(){
+    if(dialog.open)return;
+    if($('dialog').open)$('dialog').close();
+    dialog.showModal();
+    if(!locked)render();
+    find('question').focus({preventScroll:true});dialog.scrollTop=0;
+  }
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('[data-course]'))return;
+    e.stopImmediatePropagation();openCourse();
+  },true);
+  window.addEventListener('hashchange',()=>{if(location.hash==='#learn')openCourse()});
+  if(location.hash==='#learn')openCourse();
+})();
 
 </script></body></html>

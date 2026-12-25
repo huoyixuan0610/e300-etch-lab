@@ -1,12 +1,12 @@
 // VC-ICP. Units are schematic, not fabrication dimensions.
-function makeMachine(host,input){
+function makeMachine(host,input,alternate=fallback){
  const T=THREE;
  const canvas=document.createElement('canvas');
  let renderer;
  try{
-  if(!canvas.getContext('webgl2',{antialias:true,alpha:true}))return fallback(host,input);
+  if(!canvas.getContext('webgl2',{antialias:true,alpha:true}))return alternate(host,input);
   renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
- }catch{return fallback(host,input)}
+ }catch{return alternate(host,input)}
  host.append(canvas);
  renderer.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.3),1.75));
  const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.08,90);

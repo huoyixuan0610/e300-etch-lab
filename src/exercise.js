@@ -76,6 +76,7 @@ function operatorSteps() {
   const parallel = fleet ? ' open' : '';
   const single = fleet ? '' : ' open';
   return `<div id="helpSteps">
+    <button data-course>新手教学 · 跟着做一遍</button>
     <p class="helpStatus">${r.on ? (paused ? '当前已暂停。关闭指南后，点顶部「继续」再运行。' : '阅读时仿真暂时停止，关闭指南后继续运行。') : '当前未上电。关闭指南后，可从下方的「自动单片」开始。'}</p>
     <details${parallel}><summary>四腔演示怎么操作？</summary>
       <ol>
@@ -100,6 +101,6 @@ function operatorSteps() {
         <li>确认三个窗口合格、终点确认、晶圆回槽，再点「人工放行」。等新片派入后导出记录。</li>
       </ol>
     </details>
-    <div class="helpReading"><a href="start.html" target="_blank" rel="noopener">图文操作指南 ↗</a><a href="guide.pdf" target="_blank" rel="noopener">原理图解 PDF（旧版）↗</a></div>
+    <div class="helpReading"><a href="start.html" target="_blank" rel="noopener">图文操作指南 ↗</a><a href="guide.pdf" target="_blank" rel="noopener">新版教学指导书 PDF ↗</a></div>
   </div>`;
 }

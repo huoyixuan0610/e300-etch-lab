@@ -2,12 +2,17 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iIzEwMjczNyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y5ZmFmNSIgc3Ryb2tlLXdpZHRoPSIyLjUiPjxjaXJjbGUgY3g9IjkiIGN5PSI5IiByPSI0Ii8+PGNpcmNsZSBjeD0iMjMiIGN5PSI5IiByPSI0Ii8+PGNpcmNsZSBjeD0iOSIgY3k9IjIzIiByPSI0Ii8+PC9nPjxjaXJjbGUgY3g9IjIzIiBjeT0iMjMiIHI9IjUiIGZpbGw9IiNmNTg4M2YiLz48L3N2Zz4=">
-<title>ETCH 300 · v3.3.0 · 十二寸干法刻蚀实训</title><style><!--CSS-->
+<title>ETCH 300 · v3.4.0 · 十二寸干法刻蚀实训</title><style><!--CSS-->
 <!--DESKSTYLE-->
 <!--CONSOLESTYLE-->
-<!--HMI--></style></head>
+<!--HMI-->
+#novice {position:fixed;inset:0;width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;border-radius:0;overflow:auto;background:#e7edf1;color:#122e40;overscroll-behavior:contain}
+body:has(#novice[open]){overflow:hidden}
+#fourIntro [data-course], #helpSteps [data-course]{background:#ffcc68;color:#122e40;border:1px solid #986221;font-weight:700}
+#helpSteps [data-course]{padding:9px 14px;margin:5px 0}
+</style></head>
 <body class="teach">
-<header><div class="brand"><div class="identity"><svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 11 18 4 32 11 18 18zM4 17 18 24 32 17M4 23 18 30 32 23"/><path d="M12 11h12"/></svg><div><strong>ETCH 300</strong><small>ICP　 /　SIM 3.3.0</small></div></div>
+<header><div class="brand"><div class="identity"><svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 11 18 4 32 11 18 18zM4 17 18 24 32 17M4 23 18 30 32 23"/><path d="M12 11h12"/></svg><div><strong>ETCH 300</strong><small>ICP　 /　SIM 3.4.0</small></div></div>
 <div class="modes" role="group" aria-label="工作模式"><button id="teachMode" data-hmi="teach" aria-pressed="true">教学模式</button><button id="engMode" data-hmi="eng" aria-pressed="false">工程模式</button></div>
 <button id="proLaunch" data-pro="launch">四腔并行</button><button id="labOpen" data-lab="home">进阶实验</button><button data-ui="reference" id="origins">参数依据</button></div>
 <div class="tools"><b id="tm">00:00:00</b><button id="unit" data-ui="unit">mTorr</button>
@@ -17,7 +22,7 @@
 </select><button id="pause" data-ui="pause">暂停</button><button data-ui="guide" id="quick" aria-haspopup="dialog" aria-controls="dialog">操作指南</button><button data-ui="full">全屏</button></div></header>
 <div id="fourIntro" role="region" aria-label="四腔演示提示" hidden>
  <div><b>四腔自动演示</b><span>先点 PM02 看 2 号腔正在做什么。顶部可暂停。想自己开机，点「从头操作」或页面右下角「重新开始」。</span></div>
- <div><button data-ui="startOver">从头操作</button><button data-ui="hideIntro">收起提示</button></div>
+ <div><button data-course>新手教学</button><button data-ui="startOver">从头操作</button><button data-ui="hideIntro">收起提示</button></div>
 </div>
 <div id="runline" aria-label="设备实时状态">
  <strong>SIM / 离线仿真</strong>
@@ -112,6 +117,9 @@
 </main>
 <footer><span id="foot">300 mm　/　离线教学模型　·　无实机标定　/　禁止用于真实设备操作</span><button data-ui="reset">重新开始</button></footer>
 <dialog id="dialog"><div class="line"><h2 id="title"></h2><button data-ui="close">关闭</button></div><div id="body"></div></dialog>
+<template id="courseStyle"><style><!--LESSONSTYLE--></style></template>
+<dialog id="novice" aria-label="新手教学"><div id="courseRoot"></div></dialog>
+
 <!--
 <!--NOTICE-->
 -->
@@ -132,4 +140,5 @@
 <!--STRIP-->
 <!--EXERCISE-->
 <!--UI-->
+<!--NOVICE-->
 </script></body></html>
